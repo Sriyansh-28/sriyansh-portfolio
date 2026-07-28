@@ -1,0 +1,79 @@
+import type { LucideIcon } from "lucide-react";
+
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+}
+
+export interface TimelineItem {
+  id: string;
+  period: string;
+  title: string;
+  organization: string;
+  description: string;
+  tags: string[];
+  icon: LucideIcon;
+  highlight?: boolean;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface Project {
+  id: string;
+  title: string;
+  category: string;
+  tagline: string;
+  description: string;
+  stack: string[];
+  highlights: string[];
+  metrics: ProjectMetric[];
+  githubUrl: string;
+  liveUrl?: string;
+  featured?: boolean;
+  accent: "primary" | "accent";
+}
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  skills: string[];
+}
+
+export interface Publication {
+  title: string;
+  status: string;
+  venue: string;
+  date: string;
+  description: string;
+  url?: string;
+}
+
+export interface Stat {
+  id: string;
+  label: string;
+  value: number;
+  suffix?: string;
+  prefix?: string;
+  description: string;
+}
+
+export interface Repo {
+  name: string;
+  description: string;
+  language: string;
+  languageColor: string;
+  stars: number;
+  forks: number;
+  url: string;
+  topics: string[];
+}
