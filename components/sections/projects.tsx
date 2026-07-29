@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Github } from "lucide-react";
+import { ArrowUpRight, Check, Github, Layers, Target } from "lucide-react";
 import { PROJECTS, PROJECT_FILTERS } from "@/constants/data";
 import type { Project } from "@/types";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -82,18 +82,40 @@ function ProjectCard({ project }: { project: Project }) {
 
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
-        {/* metrics */}
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          {project.metrics.map((metric) => (
-            <div
-              key={metric.label}
-              className="rounded-xl border border-border bg-secondary/40 p-3 text-center"
-            >
-              <p className="font-display text-lg font-bold text-gradient">{metric.value}</p>
-              <p className="mt-0.5 text-[11px] text-muted-foreground">{metric.label}</p>
-            </div>
-          ))}
+        {/* type of work + application */}
+        <div className="mt-5 space-y-3">
+          <div className="flex items-start gap-2.5 rounded-xl border border-border bg-secondary/30 p-3">
+            <Layers className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p className="text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">Built on: </span>
+              {project.field}
+            </p>
+          </div>
+          <div className="flex items-start gap-2.5 rounded-xl border border-border bg-secondary/30 p-3">
+            <Target className="mt-0.5 size-4 shrink-0 text-accent" />
+            <p className="text-sm text-muted-foreground">
+              <span className="font-medium text-foreground">Where it&apos;s used: </span>
+              {project.application}
+            </p>
+          </div>
         </div>
+
+        {/* metrics */}
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="mt-5 grid grid-cols-3 gap-3">
+            {project.metrics.map((metric) => (
+              <div
+                key={metric.label}
+                className="rounded-xl border border-border bg-secondary/40 p-3 text-center"
+              >
+                <p className="font-display text-base font-bold text-gradient sm:text-lg">
+                  {metric.value}
+                </p>
+                <p className="mt-0.5 text-[11px] text-muted-foreground">{metric.label}</p>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* highlights */}
         <ul className="mt-5 grid gap-2 sm:grid-cols-2">

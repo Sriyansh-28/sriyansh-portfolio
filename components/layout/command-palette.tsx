@@ -10,6 +10,7 @@ import {
   Home,
   Linkedin,
   Mail,
+  MessageCircle,
   Moon,
   Search,
   Sun,
@@ -118,6 +119,9 @@ export function CommandPalette() {
                   </Item>
                   <Item icon={Linkedin} onSelect={() => runCommand(() => window.open(SITE.linkedin, "_blank"))}>
                     LinkedIn
+                  </Item>
+                  <Item icon={MessageCircle} onSelect={() => runCommand(() => window.open(SITE.whatsapp, "_blank"))}>
+                    WhatsApp
                   </Item>
                   <Item icon={Mail} onSelect={() => runCommand(() => window.open(`mailto:${SITE.email}`))}>
                     Email me

@@ -33,9 +33,13 @@ export interface Project {
   category: string;
   tagline: string;
   description: string;
+  /** The discipline / type of work the project is built on. */
+  field: string;
+  /** How the project applies in its respective field. */
+  application: string;
   stack: string[];
   highlights: string[];
-  metrics: ProjectMetric[];
+  metrics?: ProjectMetric[];
   githubUrl: string;
   liveUrl?: string;
   featured?: boolean;

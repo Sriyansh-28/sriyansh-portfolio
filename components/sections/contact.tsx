@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Copy, Send } from "lucide-react";
+import { Check, Copy, MessageCircle, Send } from "lucide-react";
 import { SITE, SOCIAL_LINKS } from "@/constants/site";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
@@ -71,6 +71,23 @@ export function Contact() {
                 </button>
               </div>
             </div>
+
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group gradient-border flex items-center justify-between gap-3 p-6"
+            >
+              <div>
+                <p className="text-sm text-muted-foreground">Chat on WhatsApp</p>
+                <p className="mt-2 font-display text-base font-semibold text-foreground transition-colors group-hover:text-accent sm:text-lg">
+                  {SITE.whatsappNumber}
+                </p>
+              </div>
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
+                <MessageCircle className="size-5" />
+              </span>
+            </a>
 
             <div className="grid grid-cols-2 gap-3">
               {SOCIAL_LINKS.map((link) => (

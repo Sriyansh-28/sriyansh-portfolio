@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail, FileText, MessageCircle } from "lucide-react";
 import type { NavItem, SocialLink } from "@/types";
 
 export const SITE = {
@@ -16,13 +16,14 @@ export const SITE = {
   description:
     "AI Engineer specializing in Large Language Models, Retrieval-Augmented Generation, Post-Training, and Production AI Systems.",
   location: "India",
-  email: "sriyansh.ai.25@nitj.ac.in",
-  // Update this to your deployed domain (used for SEO, sitemap and OpenGraph).
-  url: "https://sriyansh-portfolio.vercel.app",
+  email: "sriyansh.0228@gmail.com",
+  url: "https://sriyansh-portfolio-sigma.vercel.app",
   resume: "/resume.pdf",
   github: "https://github.com/Sriyansh-28",
   githubUsername: "Sriyansh-28",
-  linkedin: "https://www.linkedin.com/in/sriyansh",
+  linkedin: "https://www.linkedin.com/in/sriyansh-477a2020a",
+  whatsappNumber: "+91 93693 28764",
+  whatsapp: "https://wa.me/919369328764",
   twitter: "@sriyansh",
 } as const;
 
@@ -40,6 +41,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: SITE.github, icon: Github },
   { label: "LinkedIn", href: SITE.linkedin, icon: Linkedin },
+  { label: "WhatsApp", href: SITE.whatsapp, icon: MessageCircle },
   { label: "Email", href: `mailto:${SITE.email}`, icon: Mail },
   { label: "Resume", href: SITE.resume, icon: FileText },
 ];
