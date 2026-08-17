@@ -1,6 +1,6 @@
 # Sriyansh — Portfolio
 
-A world-class, recruiter-focused personal portfolio for an **AI / LLM Engineer**.
+A world-class, recruiter-focused personal portfolio for an **M.Tech AI Student** working in LLMs and applied AI.
 Minimal, elegant, futuristic and premium — built with the modern React stack and a
 motion-first design language.
 

@@ -45,7 +45,7 @@ export function About() {
         <div className="mt-16 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal direction="right" className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              I&apos;m <span className="font-medium text-foreground">Sriyansh</span> — an AI engineer who
+              I&apos;m <span className="font-medium text-foreground">Sriyansh</span> — an M.Tech AI student who
               likes the messy middle between a research paper and a product that people actually use. My
               path started with a B.Tech in Computer Science, where I fell for the elegance of algorithms,
               and it&apos;s now pointed squarely at large language models through an{" "}
@@ -60,7 +60,8 @@ export function About() {
               Dockerfile, an evaluation harness, and a green CI badge next to it.
             </p>
             <p>
-              I believe the best AI engineers are relentless learners and generous builders. I work in the
+              I believe the best builders in this field are relentless learners and generous with what they
+              ship. I work in the
               open, obsess over evaluation, and treat every project as a chance to get sharper — whether
               that&apos;s squeezing accuracy out of a fine-tune or shipping an in-browser demo that runs on
               WebGPU.

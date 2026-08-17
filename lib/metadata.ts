@@ -17,7 +17,8 @@ export const siteMetadata: Metadata = {
   publisher: SITE.name,
   keywords: [
     "Sriyansh",
-    "AI Engineer",
+    "M.Tech AI Student",
+    "M.Tech Artificial Intelligence",
     "Generative AI Engineer",
     "LLM Engineer",
     "Large Language Models",

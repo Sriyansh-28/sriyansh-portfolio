@@ -4,9 +4,9 @@ import type { NavItem, SocialLink } from "@/types";
 export const SITE = {
   name: "Sriyansh",
   fullName: "Sriyansh",
-  role: "AI Engineer",
+  role: "M.Tech AI Student",
   roles: [
-    "AI Engineer",
+    "M.Tech AI Student",
     "Generative AI Engineer",
     "LLM Engineer",
     "RAG Systems Builder",
@@ -14,10 +14,10 @@ export const SITE = {
   headline:
     "Building production-ready LLM applications, RAG systems, and post-training pipelines.",
   description:
-    "AI Engineer specializing in Large Language Models, Retrieval-Augmented Generation, Post-Training, and Production AI Systems.",
+    "M.Tech Artificial Intelligence student specializing in Large Language Models, Retrieval-Augmented Generation, Post-Training, and Production AI Systems.",
   location: "India",
   email: "sriyansh.0228@gmail.com",
-  url: "https://sriyansh-portfolio-sigma.vercel.app",
+  url: "https://sriyansh-portfolio1.vercel.app",
   resume: "/resume.pdf",
   github: "https://github.com/Sriyansh-28",
   githubUsername: "Sriyansh-28",
