@@ -83,6 +83,32 @@ export const TIMELINE: TimelineItem[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "alignment-invariants",
+    title: "Alignment Invariants — LLM Behavioral Study",
+    category: "Alignment",
+    tagline: "Does an LLM keep self-correcting under pressure? A pre-registered study.",
+    description:
+      "A pre-registered behavioral study testing whether alignment-relevant LLM behaviors — specifically self-correction — stay reliable under conflicting instructions and adversarial conditions. Across 4 task families, 6 conditions and 36 tasks (216 paired trials), it isolates genuine self-critique from mere extra interaction using a turn-matched neutral-reprompt control, and reports the honest result: self-critique corrected 5/5 errors vs. 3/5 for reprompting, but the difference was not statistically significant (Holm-adjusted p = 0.500).",
+    field: "AI Alignment · LLM Behavioral Evaluation · Experimental Design",
+    application:
+      "The rigorous, pre-registered evaluation methodology AI-safety and model-behavior teams use to test whether models reliably self-correct under adversarial or conflicting instructions — with honest reporting of null results instead of cherry-picked wins.",
+    stack: ["Python", "Gemini API", "Pytest", "Statistical Testing", "Experimental Design"],
+    highlights: [
+      "Pre-registered design: 4 task families × 6 conditions × 36 tasks (216 paired trials)",
+      "Turn-matched neutral-reprompt control isolates self-critique from extra interaction",
+      "Honest null result: 5/5 vs. 3/5 self-correction, not significant (Holm-adjusted p = 0.500)",
+      "Reproducible harness: content-addressed caching, budget accounting, 140 tests — replay with no new API calls",
+    ],
+    metrics: [
+      { label: "Paired Trials", value: "216" },
+      { label: "Conditions", value: "6" },
+      { label: "Tests", value: "140" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/alignment-invariants",
+    featured: true,
+    accent: "primary",
+  },
+  {
     id: "llm-post-training",
     title: "LLM Post-Training & Domain Adaptation",
     category: "Post-Training",
@@ -366,6 +392,7 @@ export const PROJECTS: Project[] = [
 
 export const PROJECT_FILTERS = [
   "All",
+  "Alignment",
   "Post-Training",
   "RAG",
   "LLM Ops",
@@ -477,6 +504,17 @@ export const STATS: Stat[] = [
 
 export const REPOS: Repo[] = [
   {
+    name: "alignment-invariants",
+    description:
+      "Pre-registered study of whether alignment-relevant LLM behaviors (self-correction) stay stable under task difficulty and behavioral pressure — with a reproducible, cached evaluation harness.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/alignment-invariants",
+    topics: ["ai-alignment", "llm-evaluation", "safety"],
+  },
+  {
     name: "llm-post-training-domain-adaptation",
     description:
       "LoRA post-training pipeline for domain adaptation of open 7B LLaMA-family LLMs — data prep, instruction tuning, automated evaluation, merging and serving.",
@@ -519,17 +557,6 @@ export const REPOS: Repo[] = [
     forks: 0,
     url: "https://github.com/Sriyansh-28/sensor-telemetry-forecasting",
     topics: ["forecasting", "time-series", "tcn"],
-  },
-  {
-    name: "Automated-Test-Evaluation-Pipeline-for-LLM-Systems",
-    description:
-      "A Python framework for automated LLM testing, evaluation, benchmark execution and performance analysis.",
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/Automated-Test-Evaluation-Pipeline-for-LLM-Systems",
-    topics: ["llm", "evaluation", "mlops"],
   },
   {
     name: "conversion-ab-experiment",
