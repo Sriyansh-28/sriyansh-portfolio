@@ -65,6 +65,11 @@ export function Achievements() {
             <span className="font-semibold text-foreground">Top ~2.2%</span>
             <span>of all applicants selected — a testament to consistent, applied ML fundamentals.</span>
           </div>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+            Formally acknowledged by Amazon for completing the ML Summer School 2026 — an
+            integrated program on core machine-learning concepts and their real-world applications,
+            delivered virtually across July and August 2026.
+          </p>
         </motion.div>
       </div>
     </section>

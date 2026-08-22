@@ -109,6 +109,32 @@ export const PROJECTS: Project[] = [
     accent: "primary",
   },
   {
+    id: "causal-representation-learning",
+    title: "Causal Representation Learning for Treatment Effects",
+    category: "Research",
+    tagline: "Do learned representations actually beat classic causal ML? A fair-fight benchmark.",
+    description:
+      "A reproducible benchmark asking whether neural representation learning improves heterogeneous treatment-effect (CATE) estimation over classic meta-learners (S/T/X-learners) — on the semi-synthetic IHDP dataset and a controlled synthetic data-generating process where confounding strength and treatment imbalance are dialed independently. The honest finding: under equal tuning budgets a tuned X-Learner matches or beats a TARNet-style neural model, and an apparent 'neural wins under high confounding' effect vanished once both got fair hyper-parameter selection.",
+    field: "Causal Inference · Representation Learning · Experimental Rigor",
+    application:
+      "The evaluation discipline behind uplift modeling and individualized decisions — who actually benefits from a treatment, offer, or intervention — used across healthcare, economics and policy, with honest testing of when the heavier model is even worth it.",
+    stack: ["Python", "PyTorch", "XGBoost", "scikit-learn", "NumPy", "pandas"],
+    highlights: [
+      "Four CATE estimators: S/T/X-learners vs. a TARNet-style neural model",
+      "IHDP + a controlled synthetic DGP with tunable confounding & imbalance",
+      "Fair-fight result: tuned X-Learner matches/beats neural under equal budgets",
+      "30-seed protocol, PEHE metric, paired Wilcoxon tests with Holm-Bonferroni",
+    ],
+    metrics: [
+      { label: "Seeds", value: "30" },
+      { label: "Metric", value: "PEHE" },
+      { label: "Estimators", value: "4" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/causal-representation-learning",
+    featured: true,
+    accent: "accent",
+  },
+  {
     id: "llm-post-training",
     title: "LLM Post-Training & Domain Adaptation",
     category: "Post-Training",
@@ -515,6 +541,17 @@ export const REPOS: Repo[] = [
     topics: ["ai-alignment", "llm-evaluation", "safety"],
   },
   {
+    name: "causal-representation-learning",
+    description:
+      "Reproducible CATE benchmark — S/T/X-learners vs. a TARNet-style neural model on IHDP and a controlled synthetic DGP, with a 30-seed statistical protocol.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/causal-representation-learning",
+    topics: ["causal-inference", "representation-learning", "research"],
+  },
+  {
     name: "llm-post-training-domain-adaptation",
     description:
       "LoRA post-training pipeline for domain adaptation of open 7B LLaMA-family LLMs — data prep, instruction tuning, automated evaluation, merging and serving.",
@@ -558,21 +595,10 @@ export const REPOS: Repo[] = [
     url: "https://github.com/Sriyansh-28/sensor-telemetry-forecasting",
     topics: ["forecasting", "time-series", "tcn"],
   },
-  {
-    name: "conversion-ab-experiment",
-    description:
-      "A/B test analysis — Cookie Cats retention experiment with two-proportion z-test, confidence intervals and power analysis.",
-    language: "Jupyter Notebook",
-    languageColor: "#DA5B0B",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/conversion-ab-experiment",
-    topics: ["statistics", "ab-testing", "analytics"],
-  },
 ];
 
 export const GITHUB_STATS = [
-  { label: "Public Repositories", value: "12" },
+  { label: "Public Repositories", value: "15" },
   { label: "Primary Language", value: "Python" },
   { label: "Focus", value: "AI / LLMs" },
   { label: "Contributions", value: "Active" },
