@@ -414,6 +414,25 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Sriyansh-28/olist-ecommerce-analytics",
     accent: "accent",
   },
+  {
+    id: "ml-cpu-branch-predictor",
+    title: "ML CPU Branch Predictor",
+    category: "ML Systems",
+    tagline: "Framing CPU branch prediction as a machine-learning problem.",
+    description:
+      "An exploratory project that applies machine learning to CPU branch prediction — the classic computer-architecture problem of guessing which way a conditional branch will go so the processor pipeline can keep running without stalls. It treats branch outcomes as a sequence-prediction task and sits at the intersection of applied ML and low-level systems.",
+    field: "Machine Learning · Computer Architecture",
+    application:
+      "Branch prediction is fundamental to CPU performance — better predictors mean fewer pipeline stalls. Framing it as an ML problem explores how learned models stack up against the classical hardware predictors baked into modern processors.",
+    stack: ["Python", "Machine Learning", "Computer Architecture"],
+    highlights: [
+      "Applies ML models to the branch-prediction problem",
+      "Explores learned predictors vs. classical hardware schemes",
+      "Bridges machine learning and low-level computer architecture",
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/ML-CPU-Branch-Predictor",
+    accent: "primary",
+  },
 ];
 
 export const PROJECT_FILTERS = [
@@ -425,6 +444,7 @@ export const PROJECT_FILTERS = [
   "Forecasting",
   "Research",
   "Analytics",
+  "ML Systems",
 ] as const;
 
 /* -------------------------------------------------------------------------- */
