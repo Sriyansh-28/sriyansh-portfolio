@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Github, Layers, Target } from "lucide-react";
+import { ArrowUpRight, Award, Check, ExternalLink, Github, Layers, Target } from "lucide-react";
 import { PROJECTS, PROJECT_FILTERS } from "@/constants/data";
 import type { Project } from "@/types";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -127,6 +127,36 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
 
+        {/* certificates */}
+        {project.certificates && project.certificates.length > 0 && (
+          <div className="mt-5 grid gap-2.5">
+            {project.certificates.map((cert) => (
+              <a
+                key={cert.name}
+                href={cert.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/cert flex items-center gap-3 rounded-xl border border-border bg-secondary/40 p-3 transition-colors hover:border-primary/40"
+              >
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover/cert:bg-primary group-hover/cert:text-primary-foreground">
+                  <Award className="size-4" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium text-foreground">{cert.name}</span>
+                  <span className="block truncate text-xs text-muted-foreground">
+                    {cert.issuer} · {cert.date}
+                    {cert.detail ? ` · ${cert.detail}` : ""}
+                  </span>
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary">
+                  {cert.urlLabel ?? "View"}
+                  <ExternalLink className="size-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+
         {/* stack */}
         <div className="mt-5 flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
@@ -140,22 +170,26 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* actions */}
-        <div className="mt-6 flex flex-wrap gap-3 pt-1">
-          <Button size="sm" variant="outline" asChild>
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-              <Github />
-              GitHub
-            </a>
-          </Button>
-          {project.liveUrl && (
-            <Button size="sm" variant="gradient" asChild>
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                Live Demo
-                <ArrowUpRight />
-              </a>
-            </Button>
-          )}
-        </div>
+        {(project.githubUrl || project.liveUrl) && (
+          <div className="mt-6 flex flex-wrap gap-3 pt-1">
+            {project.githubUrl && (
+              <Button size="sm" variant="outline" asChild>
+                <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                  <Github />
+                  GitHub
+                </a>
+              </Button>
+            )}
+            {project.liveUrl && (
+              <Button size="sm" variant="gradient" asChild>
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  Live Demo
+                  <ArrowUpRight />
+                </a>
+              </Button>
+            )}
+          </div>
+        )}
       </SpotlightCard>
     </motion.div>
   );

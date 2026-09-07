@@ -83,6 +83,49 @@ export const TIMELINE: TimelineItem[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "responsible-ai",
+    title: "Responsible AI & AI Ethics",
+    category: "Alignment",
+    tagline: "Formal grounding in AI ethics, fairness, and responsible deployment.",
+    description:
+      "Alongside building AI systems, I've invested in the ethics and governance side of the field — how to deploy models responsibly, weigh fairness and transparency, and reason about the societal impact of AI. This focus is backed by completed university-level coursework in AI ethics and the responsible use of AI, both independently verifiable.",
+    field: "AI Ethics · Responsible AI · Governance",
+    application:
+      "The judgment layer behind trustworthy AI — knowing not just how to ship a model, but whether and when to, and how to keep it fair, transparent and accountable. Increasingly a hard requirement on serious AI and safety teams.",
+    stack: [
+      "AI Ethics",
+      "Responsible AI",
+      "Fairness",
+      "Transparency",
+      "Accountability",
+      "AI Governance",
+    ],
+    highlights: [
+      "University of Helsinki — Ethics of AI (2 ECTS), verifiable via MOOC.fi",
+      "Responsible Use of AI in Education — certificate of completion",
+      "Grounds every project in fairness, transparency and accountability",
+    ],
+    certificates: [
+      {
+        name: "Ethics of AI",
+        issuer: "University of Helsinki · MOOC.fi",
+        date: "July 2026",
+        detail: "2 ECTS online course",
+        url: "https://certificates.mooc.fi/validate/f21gb4uxmqw",
+        urlLabel: "Verify",
+      },
+      {
+        name: "Responsible Use of AI in Education",
+        issuer: "Certificate of Completion",
+        date: "July 2026",
+        url: "/certificates/responsible-ai-in-education.pdf",
+        urlLabel: "View PDF",
+      },
+    ],
+    featured: true,
+    accent: "primary",
+  },
+  {
     id: "alignment-invariants",
     title: "Alignment Invariants — LLM Behavioral Study",
     category: "Alignment",
@@ -133,6 +176,33 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Sriyansh-28/causal-representation-learning",
     featured: true,
     accent: "accent",
+  },
+  {
+    id: "agentguard",
+    title: "AgentGuard — Control Plane for Agentic Payments",
+    category: "Alignment",
+    tagline: "AI proposes, deterministic systems control the money.",
+    description:
+      "A runtime authorization layer that sits between AI agents and payment systems. As agentic workflows replace the classic user→merchant→payment flow, agents can interpret requests and initiate payments — but shouldn't hold unrestricted money-moving authority. AgentGuard enforces bounded delegated authority: the LLM only proposes, while a deterministic policy engine validates every purchase against user permissions and live merchant state before execution.",
+    field: "Agentic AI Safety · Authorization · Guardrails",
+    application:
+      "The missing guardrail for agentic commerce — letting AI agents transact on a user's behalf without handing them a blank cheque. The same 'propose vs. authorize' split applies wherever an autonomous agent touches money, infrastructure, or other high-stakes actions.",
+    stack: ["Python", "FastAPI", "Pydantic", "Gemini", "React", "Razorpay", "Pytest"],
+    highlights: [
+      "Separates proposal (LLM) from authorization (deterministic policy engine)",
+      "Authority envelopes cap amounts and allowed merchants/products",
+      "Pre-payment revalidation catches price/inventory changes before execution",
+      "Explicit transaction state machine + HMAC webhook verification & idempotency",
+      "Treats merchant/product content as untrusted — prompt-injection aware",
+    ],
+    metrics: [
+      { label: "Authority", value: "Bounded" },
+      { label: "Control", value: "Deterministic" },
+      { label: "Stage", value: "Prototype" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/Agentic-Commerce-Control-Plane",
+    featured: true,
+    accent: "primary",
   },
   {
     id: "llm-post-training",
@@ -561,6 +631,17 @@ export const REPOS: Repo[] = [
     topics: ["ai-alignment", "llm-evaluation", "safety"],
   },
   {
+    name: "Agentic-Commerce-Control-Plane",
+    description:
+      "AgentGuard — a deterministic runtime control plane for agentic payments. The LLM proposes; a policy engine authorizes, enforcing bounded delegated authority before any money moves.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/Agentic-Commerce-Control-Plane",
+    topics: ["agentic-ai", "safety", "guardrails"],
+  },
+  {
     name: "causal-representation-learning",
     description:
       "Reproducible CATE benchmark — S/T/X-learners vs. a TARNet-style neural model on IHDP and a controlled synthetic DGP, with a 30-seed statistical protocol.",
@@ -604,21 +685,10 @@ export const REPOS: Repo[] = [
     url: "https://github.com/Sriyansh-28/docuask",
     topics: ["rag", "react", "fastapi"],
   },
-  {
-    name: "sensor-telemetry-forecasting",
-    description:
-      "Multivariate IoT telemetry forecasting — honest baseline-vs-deep-learning comparison (naive, ARIMA, LSTM, TCN) on UCI Appliances Energy, with a live Streamlit app.",
-    language: "Jupyter Notebook",
-    languageColor: "#DA5B0B",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/sensor-telemetry-forecasting",
-    topics: ["forecasting", "time-series", "tcn"],
-  },
 ];
 
 export const GITHUB_STATS = [
-  { label: "Public Repositories", value: "15" },
+  { label: "Public Repositories", value: "16" },
   { label: "Primary Language", value: "Python" },
   { label: "Focus", value: "AI / LLMs" },
   { label: "Contributions", value: "Active" },

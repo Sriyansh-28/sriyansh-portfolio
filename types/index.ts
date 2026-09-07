@@ -27,6 +27,16 @@ export interface ProjectMetric {
   value: string;
 }
 
+export interface Certificate {
+  name: string;
+  issuer: string;
+  date: string;
+  detail?: string;
+  /** Verification URL or a hosted certificate file. */
+  url: string;
+  urlLabel?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -40,7 +50,8 @@ export interface Project {
   stack: string[];
   highlights: string[];
   metrics?: ProjectMetric[];
-  githubUrl: string;
+  certificates?: Certificate[];
+  githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
   accent: "primary" | "accent";
