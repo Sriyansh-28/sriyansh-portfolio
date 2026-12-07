@@ -1,14 +1,17 @@
 import {
   Brain,
   FileText,
+  FlaskConical,
   FolderGit2,
   GraduationCap,
   Code2,
+  Network,
   Sparkles,
-  Layers,
+  Trophy,
   Cpu,
 } from "lucide-react";
 import type {
+  Achievement,
   TimelineItem,
   Project,
   SkillCategory,
@@ -23,14 +26,25 @@ import type {
 
 export const TIMELINE: TimelineItem[] = [
   {
-    id: "amazon-ml",
-    period: "2026",
-    title: "Amazon ML Summer School",
-    organization: "Amazon",
+    id: "springer-vlc",
+    period: "Dec 2026",
+    title: "First-Author Research Accepted (Springer)",
+    organization: "1st Int'l Conference on Thermal, Manufacturing & Design (AI/ML Track)",
     description:
-      "Selected among the top 3,000 from 134,000+ applicants for Amazon's flagship machine learning program — an intensive curriculum led by Amazon scientists spanning deep learning, sequential decision making, and large-scale ML systems.",
-    tags: ["Machine Learning", "Deep Learning", "Selective"],
-    icon: Sparkles,
+      "Accepted first-author paper on Explainable Deep Learning for VLC-Based Medical Body Sensor Networks — benchmarking 7 models across 5 seeds (0.665 dB RMSE with TCN), SHAP LOS/NLOS attributions, and a BER-constrained Double DQN (+7% throughput over tabular Q-learning).",
+    tags: ["Springer", "First Author", "TCN + SHAP", "Double DQN"],
+    icon: FileText,
+    highlight: true,
+  },
+  {
+    id: "competitions-2026",
+    period: "2026",
+    title: "Amazon ML Challenge, Summer School & Hackathons",
+    organization: "Amazon · Hack4Hack · Meta",
+    description:
+      "Ranked 206 of 90,000 teams (top 0.23%, 0.988295 F0.5) in Amazon ML Challenge 2026; completed Amazon ML Summer School 2026 (top 3,000 of 1,34,421 registrations, official Letter of Acknowledgement); ranked 12th (R1) & 21st (R2, top 3.3%) as Team Lead in Hack4Hack 2026; selected among 20,000 global applicants for Meta Global AI Developer Hackathon.",
+    tags: ["Top 0.23%", "Amazon ML", "Hackathons"],
+    icon: Trophy,
     highlight: true,
   },
   {
@@ -39,19 +53,19 @@ export const TIMELINE: TimelineItem[] = [
     title: "M.Tech, Artificial Intelligence",
     organization: "Dr. B. R. Ambedkar NIT Jalandhar",
     description:
-      "Pursuing a Master's degree focused on modern AI — large language models, retrieval systems, reinforcement learning from human feedback, and the engineering practices that take research from a notebook to production.",
-    tags: ["LLMs", "RLHF", "Research"],
+      "Pursuing a Master's degree in Artificial Intelligence (CGPA: 7.53) focused on LLMs, agentic memory consolidation, hybrid RAG, reinforcement learning, and GPU-accelerated ML systems.",
+    tags: ["CGPA 7.53", "LLMs & GraphRAG", "Research"],
     icon: GraduationCap,
     highlight: true,
   },
   {
     id: "projects",
     period: "2024 — Present",
-    title: "Major AI Engineering Projects",
+    title: "Flagship AI & GPU Engineering Systems",
     organization: "Independent & Open Source",
     description:
-      "Designed and shipped end-to-end AI systems: a config-driven LLM post-training pipeline (LoRA/QLoRA on a 7B model) and a hybrid retrieval document QA engine with CI/CD, evaluation harnesses, and containerized deployment.",
-    tags: ["Post-Training", "RAG", "MLOps"],
+      "Built an entity-graph long-term memory consolidation system for LLM assistants (92.5% eval accuracy, live Next.js 15 inspector) and an H100 GPU multilingual entity-resolution pipeline matching 1.73M records across US, India & France (0.9895 macro F0.5).",
+    tags: ["Agentic Memory", "NVIDIA H100", "RAG & Post-Training"],
     icon: FolderGit2,
     highlight: true,
   },
@@ -61,18 +75,18 @@ export const TIMELINE: TimelineItem[] = [
     title: "Research Publication",
     organization: "IJRASET",
     description:
-      "Published peer-reviewed research on stress detection using the Naive Bayes algorithm, applying probabilistic machine learning to a real-world behavioural health problem.",
-    tags: ["Peer Reviewed", "ML", "NLP"],
+      "Published peer-reviewed first-author research on stress detection using the Naive Bayes algorithm, including physiological dataset preprocessing, feature extraction, and classification.",
+    tags: ["Peer Reviewed", "First Author", "Naive Bayes"],
     icon: FileText,
   },
   {
     id: "btech",
     period: "2019 — 2023",
-    title: "B.Tech, Computer Science",
-    organization: "AKTU",
+    title: "B.Tech, Computer Science & Engineering",
+    organization: "IIMT College of Engineering, Greater Noida · AKTU",
     description:
-      "Built strong foundations in algorithms, data structures, object-oriented design, and software engineering — the groundwork for a career in applied AI.",
-    tags: ["CS Fundamentals", "OOP", "DSA"],
+      "Graduated with 7.87 CGPA, building strong foundations in algorithms, data structures, object-oriented design, and software engineering.",
+    tags: ["CGPA 7.87", "CS Fundamentals", "DSA"],
     icon: GraduationCap,
   },
 ];
@@ -82,6 +96,76 @@ export const TIMELINE: TimelineItem[] = [
 /* -------------------------------------------------------------------------- */
 
 export const PROJECTS: Project[] = [
+  {
+    id: "memory-lab",
+    title: "Long-Term Memory Consolidation for LLM Assistants",
+    category: "RAG",
+    tagline: "Entity-graph memory & temporal fact supersession that beats episodic RAG under a 4k token budget.",
+    description:
+      "Built an evaluation harness and consolidated entity-graph memory system over 60 multi-turn sessions (160 probes) under a 4,000-token budget. Deterministic entity resolution (alias union-merging) and temporal fact supersession on a NetworkX MultiDiGraph achieve 92.5% accuracy — beating hybrid BM25+BGE RAG (77.5%) and full-history (65.0%). Includes a seeded temporal user simulator with realization/leak checks, a surface-form + LLM-judge audit pipeline, and a stateless Next.js 15 live memory inspector backed by shared Python/TypeScript graph fixtures.",
+    field: "Agentic Memory Consolidation · GraphRAG · Hybrid Retrieval",
+    application:
+      "Gives conversational AI assistants coherent long-horizon memory across dozens of sessions — resolving aliases, superseding outdated facts, and avoiding stale preferences within strict context-window budgets.",
+    stack: [
+      "Python",
+      "NetworkX",
+      "BM25",
+      "BGE Dense RAG",
+      "RRF",
+      "Next.js 15",
+      "TypeScript",
+      "Vitest",
+    ],
+    highlights: [
+      "92.5% accuracy over 60 sessions (160 probes) vs. 77.5% hybrid BM25+BGE RAG & 65.0% full-history",
+      "Deterministic alias union-merging & temporal supersession lift cross-alias recall from 37.5% to 87.5% (+50.0 pp)",
+      "100.0% accuracy on changed-preference & stale-fact probes (vs. 75.0% episodic RAG) and 87.5% on long-horizon preferences",
+      "Seeded temporal user simulator, surface-form + LLM-judge audit, and live Next.js 15 memory inspector",
+    ],
+    metrics: [
+      { label: "Eval Accuracy", value: "92.5%" },
+      { label: "Cross-Alias Lift", value: "+50.0 pp" },
+      { label: "Session Probes", value: "160" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/memory-lab",
+    liveUrl: "https://memory-lab-eight.vercel.app",
+    featured: true,
+    accent: "primary",
+  },
+  {
+    id: "multilingual-entity-resolution",
+    title: "Multilingual Entity Resolution",
+    category: "ML Systems",
+    tagline: "H100 GPU pipeline matching 1.73M business records across US, India & France at 0.9895 macro F0.5.",
+    description:
+      "Built an NVIDIA H100 GPU pipeline matching 1.73M business records across the US, India, and France using n-gram bi-encoders, XGBoost stacking, and a stage-2 model — achieving 0.9895 macro F0.5 (99.86% precision). XGBoost pruning and pre-filtering reduced candidate pairs from 86.6M to 6.6M (12.6×) while retaining 98.8% of true matches, and confident pseudo-labeling adapted multilingual-e5 cross-encoders to an unlabeled French split (implied French F0.5: 0.86 → 0.93), reaching a 0.988295 leaderboard score (Rank 206 / 90,000 teams in Amazon ML Challenge 2026).",
+    field: "Entity Resolution · Multilingual NLP · GPU HPC Systems",
+    application:
+      "Powers large-scale catalog deduplication, cross-border merchant matching, and master data management across millions of noisy multilingual records where precision and candidate-pruning throughput matter.",
+    stack: [
+      "Python",
+      "PyTorch",
+      "XGBoost",
+      "multilingual-e5",
+      "NVIDIA H100",
+      "RAPIDS cuDF",
+      "PBS",
+    ],
+    highlights: [
+      "Matches 1.73M records across US, India & France at 0.9895 macro F0.5 (99.86% precision)",
+      "12.6× candidate pruning (86.6M → 6.6M pairs) with 98.8% true-match recall via XGBoost pre-filtering",
+      "Pseudo-label adaptation of multilingual-e5 cross-encoders lifts unlabeled French F0.5 from 0.86 to 0.93",
+      "0.988295 leaderboard score via confidence-based ensembling & per-source constraints (Top 0.23% of 90k teams)",
+    ],
+    metrics: [
+      { label: "Macro F0.5", value: "0.9895" },
+      { label: "Pair Pruning", value: "12.6×" },
+      { label: "LB Score", value: "0.988295" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/multilingual-entity-resolution-h100",
+    featured: true,
+    accent: "accent",
+  },
   {
     id: "responsible-ai",
     title: "Responsible AI & AI Ethics",
@@ -386,27 +470,28 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "tcn-shap-thesis",
-    title: "Explainable Temporal Deep Learning (Thesis)",
+    title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
     category: "Research",
-    tagline: "Temporal Convolutional Networks made interpretable with SHAP.",
+    tagline: "Accepted first-author Springer paper — TCN channel estimation, SHAP attributions & Double DQN adaptive modulation.",
     description:
-      "A thesis implementation pairing Temporal Convolutional Networks (TCN) with SHAP (SHapley Additive exPlanations) to model sequential signals and explain the model's predictions — combining strong sequence modeling with the interpretability that high-stakes domains demand.",
-    field: "Explainable AI · Deep Learning · Time-Series Research",
+      "Developed a two-stage framework (channel estimation and adaptive modulation) for 6G hospital VLC medical body sensor networks (Accepted, Springer — 1st Int'l Conference on Thermal, Manufacturing & Design, AI/ML Track, Dec. 2026). Benchmarked seven models across five seeds with paired Wilcoxon / t-tests, achieving 0.665 dB path-loss RMSE with TCN, physically consistent per-sensor LOS/NLOS SHAP attributions, and a BER-constrained Double DQN stage with 7% throughput improvement over tabular Q-learning.",
+    field: "Explainable AI · Deep Learning · Reinforcement Learning",
     application:
-      "Interpretable models for sequential and time-series data where a black box isn't acceptable — healthcare monitoring, signal processing and communications — so predictions can be trusted and audited.",
-    stack: ["Python", "TCN", "SHAP", "PyTorch", "NumPy", "Pandas", "Jupyter"],
+      "Trustworthy, interpretable wireless channel modeling and adaptive modulation for safety-critical 6G hospital body-sensor networks.",
+    stack: ["Python", "PyTorch", "TCN", "Double DQN", "SHAP", "LSTM/GRU", "Wilcoxon / t-test"],
     highlights: [
-      "Temporal Convolutional Networks for sequence modeling",
-      "SHAP-based feature attribution for interpretability",
-      "Research-grade experimentation in notebooks",
-      "Explainability for high-stakes, sequential domains",
+      "Accepted First-Author paper at Springer (Dec. 2026, AI/ML Track)",
+      "Benchmarked 7 models across 5 seeds — best path-loss RMSE of 0.665 dB with TCN",
+      "SHAP identifies physically consistent per-sensor LOS/NLOS feature attributions",
+      "BER-constrained Double DQN adaptive M-PAM modulation (+7% throughput over tabular Q-learning)",
     ],
     metrics: [
-      { label: "Model", value: "TCN" },
-      { label: "Explain", value: "SHAP" },
-      { label: "Type", value: "Thesis" },
+      { label: "Best RMSE", value: "0.665 dB" },
+      { label: "Throughput", value: "+7%" },
+      { label: "Venue", value: "Springer" },
     ],
     githubUrl: "https://github.com/Sriyansh-28/TCN_SHAP_VLC_MBSN_Thesis-Implementation",
+    featured: true,
     accent: "primary",
   },
   {
@@ -526,49 +611,76 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "programming",
     title: "Programming",
     icon: Code2,
-    skills: ["Python", "SQL", "OOP"],
+    skills: ["Python", "SQL", "Bash", "OOP"],
   },
   {
-    id: "generative-ai",
-    title: "Generative AI",
-    icon: Brain,
-    skills: [
-      "RAG",
-      "RLHF",
-      "SFT",
-      "LoRA",
-      "DPO",
-      "Prompt Engineering",
-      "LangChain",
-      "FAISS",
-      "Model Evaluation",
-    ],
-  },
-  {
-    id: "frameworks",
-    title: "Frameworks & Libraries",
-    icon: Layers,
+    id: "ml-graphs",
+    title: "ML & Graphs",
+    icon: Network,
     skills: [
       "PyTorch",
-      "TensorFlow",
-      "Scikit-learn",
-      "Transformers",
-      "Pandas",
+      "Hugging Face Transformers",
+      "Sentence-Transformers (BGE)",
+      "NetworkX",
+      "XGBoost",
+      "Scikit-Learn",
       "NumPy",
+      "Pandas",
     ],
   },
   {
-    id: "platforms",
-    title: "Platforms & Tools",
+    id: "ai-memory-rag",
+    title: "AI, Memory & RAG",
+    icon: Brain,
+    skills: [
+      "LLMs",
+      "Agentic Memory Consolidation",
+      "GraphRAG",
+      "Hybrid Retrieval (BM25 + Dense RRF)",
+      "FAISS",
+      "LoRA/PEFT",
+      "LangChain",
+    ],
+  },
+  {
+    id: "deep-learning-rl",
+    title: "Deep Learning & RL",
+    icon: Sparkles,
+    skills: [
+      "Bi-Encoders",
+      "Multilingual Cross-Encoders",
+      "TCN",
+      "LSTM/GRU",
+      "DQN/Double DQN",
+      "SHAP Explainability",
+    ],
+  },
+  {
+    id: "evaluation-rigor",
+    title: "Evaluation & Rigor",
+    icon: FlaskConical,
+    skills: [
+      "Behavioral User Simulation",
+      "LLM-as-a-Judge & Human Audit",
+      "Wilcoxon / t-test",
+      "Multi-seed Ablations",
+    ],
+  },
+  {
+    id: "systems-gpu",
+    title: "Systems & GPU",
     icon: Cpu,
     skills: [
+      "Next.js 15",
+      "RAPIDS cuDF",
+      "CuPy",
+      "CUDA",
+      "NVIDIA H100 (MIG)",
+      "PBS Scheduling",
+      "Linux HPC",
       "Git",
-      "GitHub",
-      "Claude",
-      "ChatGPT",
-      "Gemini",
-      "Codex",
-      "Claude Code",
+      "Pytest",
+      "Vitest",
     ],
   },
 ];
@@ -579,12 +691,20 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PUBLICATIONS: Publication[] = [
   {
-    title: "Stress Detection Based on Naive Bayes Algorithm",
-    status: "Peer Reviewed",
-    venue: "IJRASET — International Journal for Research in Applied Science & Engineering Technology",
-    date: "April 2023",
+    title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
+    status: "Accepted · First Author",
+    venue: "Springer — 1st International Conference on Thermal, Manufacturing & Design (AI/ML Track)",
+    date: "Dec. 2026",
     description:
-      "A machine-learning approach to detecting stress from behavioural signals using a probabilistic Naive Bayes classifier, with feature engineering and evaluation on real-world data.",
+      "Developed a two-stage framework (channel estimation and adaptive modulation) for 6G hospital VLC sensor networks; benchmarked seven models across five seeds (paired Wilcoxon / t-test), achieving a best path-loss RMSE of 0.665 dB with TCN. Applied SHAP for physically consistent per-sensor LOS/NLOS attributions and designed a BER-constrained Double DQN stage for adaptive M-PAM modulation, achieving 7% throughput improvement over tabular Q-learning.",
+  },
+  {
+    title: "Stress Detection Based on Naive Bayes Algorithm",
+    status: "Peer Reviewed · First Author",
+    venue: "IJRASET — International Journal for Research in Applied Science & Engineering Technology",
+    date: "Apr. 2023",
+    description:
+      "Implemented a Naïve Bayes-based ML model for stress detection, including data preprocessing, feature extraction, and classification of physiological datasets.",
   },
 ];
 
@@ -594,23 +714,74 @@ export const PUBLICATIONS: Publication[] = [
 
 export const STATS: Stat[] = [
   {
-    id: "applicants",
-    label: "Total Applicants",
-    value: 134421,
-    description: "Competed nationally for the Amazon ML Summer School 2026.",
+    id: "ml-challenge",
+    label: "Amazon ML Challenge 2026",
+    value: 206,
+    prefix: "Rank #",
+    description: "Top 0.23% among 90,000 teams with a best leaderboard score of 0.988295 (F0.5).",
   },
   {
-    id: "shortlisted",
-    label: "Shortlisted",
-    value: 31821,
-    description: "Advanced past the initial qualification round.",
-  },
-  {
-    id: "selected",
-    label: "Finally Selected",
+    id: "summer-school",
+    label: "Amazon ML Summer School",
     value: 3000,
     prefix: "Top ",
-    description: "Placed in the top cohort chosen for the program.",
+    description:
+      "Selected from 1,34,421 registrations with an official Letter of Acknowledgement from Amazon.",
+  },
+  {
+    id: "hack4hack",
+    label: "Hack4Hack 2026 (R1 / R2)",
+    value: 12,
+    prefix: "Rank #",
+    description:
+      "12th of 1,000+ teams in Round 1 and 21st of 631 teams (top 3.3%) in Round 2 as Team Lead.",
+  },
+];
+
+export const ACHIEVEMENTS: Achievement[] = [
+  {
+    id: "amazon-ml-challenge-2026",
+    title: "Amazon ML Challenge 2026",
+    organization: "Amazon",
+    badge: "Top 0.23%",
+    highlight: "Rank 206 / 90,000 teams · 0.988295 F0.5",
+    description:
+      "Ranked 206 among 90,000 competing teams nationally, achieving a best leaderboard score of 0.988295 (macro F0.5) on large-scale multilingual business entity resolution.",
+    tags: ["Entity Resolution", "H100 GPU", "XGBoost + E5"],
+    accent: "primary",
+  },
+  {
+    id: "amazon-ml-summer-school-2026",
+    title: "Amazon ML Summer School 2026",
+    organization: "Amazon",
+    badge: "Top ~2.2%",
+    highlight: "3,000 / 1,34,421 registrations",
+    description:
+      "Selected among 3,000 participants from 1,34,421 registrations and received an official Letter of Acknowledgement from Amazon for completing the program.",
+    tags: ["Deep Learning", "Sequential Decision Making", "Letter of Acknowledgement"],
+    accent: "accent",
+  },
+  {
+    id: "hack4hack-2026",
+    title: "Hack4Hack 2026 ML Challenge",
+    organization: "Team Lead",
+    badge: "Top 3.3% (R2)",
+    highlight: "Rank 12 / 1,000+ (R1) · Rank 21 / 631 (R2)",
+    description:
+      "Led the team to 12th place among 1,000+ teams in Round 1 (exoplanet light-curve classification) and 21st among 631 teams (top 3.3%) in Round 2 (SETI radio-signal classification).",
+    tags: ["Team Lead", "Exoplanet Classification", "SETI Signals"],
+    accent: "primary",
+  },
+  {
+    id: "meta-global-ai-hackathon",
+    title: "Meta Global AI Developer Hackathon",
+    organization: "Meta",
+    badge: "Global Selection",
+    highlight: "Selected among 20,000 applicants globally",
+    description:
+      "Selected to compete in the Meta Global AI Developer Hackathon out of 20,000 applicants worldwide.",
+    tags: ["Global Cohort", "AI Systems", "Hackathon"],
+    accent: "accent",
   },
 ];
 
@@ -619,6 +790,39 @@ export const STATS: Stat[] = [
 /* -------------------------------------------------------------------------- */
 
 export const REPOS: Repo[] = [
+  {
+    name: "memory-lab",
+    description:
+      "Long-term memory consolidation & evaluation harness for LLM assistants (NetworkX entity-graph + BM25/BGE RRF + Next.js 15 live inspector) — 92.5% accuracy under a 4k token budget.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/memory-lab",
+    topics: ["agentic-memory", "graphrag", "nextjs"],
+  },
+  {
+    name: "multilingual-entity-resolution-h100",
+    description:
+      "Amazon ML Challenge 2026 — GPU business entity resolution across 1.73M records (US, India, France): n-gram bi-encoders, multilingual-e5 cross-encoders, stacked XGBoost (LB 0.988295).",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/multilingual-entity-resolution-h100",
+    topics: ["entity-resolution", "nvidia-h100", "xgboost"],
+  },
+  {
+    name: "TCN_SHAP_VLC_MBSN_Thesis-Implementation",
+    description:
+      "Accepted Springer paper — Explainable Deep Learning (TCN + SHAP) and BER-constrained Double DQN adaptive modulation for 6G hospital VLC body sensor networks.",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/TCN_SHAP_VLC_MBSN_Thesis-Implementation",
+    topics: ["explainable-ai", "double-dqn", "tcn"],
+  },
   {
     name: "alignment-invariants",
     description:
@@ -652,43 +856,10 @@ export const REPOS: Repo[] = [
     url: "https://github.com/Sriyansh-28/causal-representation-learning",
     topics: ["causal-inference", "representation-learning", "research"],
   },
-  {
-    name: "llm-post-training-domain-adaptation",
-    description:
-      "LoRA post-training pipeline for domain adaptation of open 7B LLaMA-family LLMs — data prep, instruction tuning, automated evaluation, merging and serving.",
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/llm-post-training-domain-adaptation",
-    topics: ["llm", "lora", "fine-tuning"],
-  },
-  {
-    name: "Hybrid-AI-System-for-Document-Q-A",
-    description:
-      "Hybrid retrieval (sentence-transformers + FAISS IVFFlat + BM25 + RRF, Flan-T5) with an evaluation harness measuring a ~65–70% latency / ≥95% recall trade-off.",
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/Hybrid-AI-System-for-Document-Q-A",
-    topics: ["rag", "retrieval", "faiss"],
-  },
-  {
-    name: "docuask",
-    description:
-      "Shipped full-stack document Q&A (React + FastAPI) — hybrid BM25 + FAISS-over-TF-IDF retrieval, Docker, CI, tests, and a live telemetry dashboard.",
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/docuask",
-    topics: ["rag", "react", "fastapi"],
-  },
 ];
 
 export const GITHUB_STATS = [
-  { label: "Public Repositories", value: "16" },
+  { label: "Public Repositories", value: "23" },
   { label: "Primary Language", value: "Python" },
   { label: "Focus", value: "AI / LLMs" },
   { label: "Contributions", value: "Active" },

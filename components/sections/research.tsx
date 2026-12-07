@@ -13,8 +13,8 @@ export function Research() {
       <div className="container">
         <SectionHeading
           eyebrow="Research"
-          title="Published & peer-reviewed"
-          description="Applying machine learning to real-world problems, with results that stand up to review."
+          title="Accepted & peer-reviewed"
+          description="Applying deep learning, explainable AI, and reinforcement learning to real-world problems with statistical rigor."
         />
 
         <div className="mx-auto mt-14 max-w-3xl space-y-6">

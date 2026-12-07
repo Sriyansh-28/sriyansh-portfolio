@@ -82,6 +82,17 @@ export interface Stat {
   description: string;
 }
 
+export interface Achievement {
+  id: string;
+  title: string;
+  organization: string;
+  badge: string;
+  highlight: string;
+  description: string;
+  tags: string[];
+  accent: "primary" | "accent";
+}
+
 export interface Repo {
   name: string;
   description: string;

@@ -1,26 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, TrendingUp, Trophy } from "lucide-react";
-import { STATS } from "@/constants/data";
+import { Award, Globe2, Sparkles, TrendingUp, Trophy } from "lucide-react";
+import { ACHIEVEMENTS, STATS } from "@/constants/data";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Counter } from "@/components/shared/counter";
+import { Badge } from "@/components/ui/badge";
 
-const icons = [TrendingUp, Award, Trophy];
+const statIcons = [Trophy, Award, TrendingUp];
+const achievementIcons = [Trophy, Award, Sparkles, Globe2];
 
 export function Achievements() {
   return (
     <section id="achievements" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="container">
         <SectionHeading
-          eyebrow="Achievement"
-          title="Amazon ML Summer School 2026"
-          description="Selected among the very top of a highly competitive national applicant pool."
+          eyebrow="Achievements"
+          title="Competitions, Fellowships & Recognition"
+          description="National ML rankings, selective fellowships, and global AI hackathons."
         />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-3">
           {STATS.map((stat, i) => {
-            const Icon = icons[i % icons.length];
+            const Icon = statIcons[i % statIcons.length];
             return (
               <motion.div
                 key={stat.id}
@@ -54,23 +56,58 @@ export function Achievements() {
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mx-auto mt-10 max-w-2xl text-center"
-        >
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm text-muted-foreground backdrop-blur">
-            <span className="font-semibold text-foreground">Top ~2.2%</span>
-            <span>of all applicants selected — a testament to consistent, applied ML fundamentals.</span>
-          </div>
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-            Formally acknowledged by Amazon for completing the ML Summer School 2026 — an
-            integrated program on core machine-learning concepts and their real-world applications,
-            delivered virtually across July and August 2026.
-          </p>
-        </motion.div>
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {ACHIEVEMENTS.map((item, i) => {
+            const Icon = achievementIcons[i % achievementIcons.length];
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                whileHover={{ y: -4 }}
+                className="group relative flex flex-col rounded-2xl border border-border bg-card/60 p-6 backdrop-blur transition-colors hover:border-primary/30"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 text-primary">
+                      <Icon className="size-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-semibold leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs font-medium text-accent">{item.organization}</p>
+                    </div>
+                  </div>
+                  <Badge variant={item.accent === "accent" ? "accent" : "default"}>
+                    {item.badge}
+                  </Badge>
+                </div>
+
+                <p className="mt-4 inline-flex w-fit rounded-lg border border-border bg-secondary/40 px-3 py-1 text-xs font-medium text-foreground">
+                  {item.highlight}
+                </p>
+
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-border bg-secondary/50 px-2 py-0.5 text-xs text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
