@@ -779,7 +779,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PUBLICATIONS: Publication[] = [
   {
-    title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
+    title:
+      "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks: Channel Estimation and Adaptive Modulation in 6G Healthcare",
     status: "Accepted & Presented · First Author",
     venue: "Springer — 1st International Conference on Thermal, Manufacturing & Design (AI/ML Track)",
     date: "Dec. 2026",
