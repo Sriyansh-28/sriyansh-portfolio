@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BookOpen, ExternalLink, Quote } from "lucide-react";
+import { Award, BookOpen, ExternalLink, Quote } from "lucide-react";
 import { PUBLICATIONS } from "@/constants/data";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Badge } from "@/components/ui/badge";
@@ -48,6 +48,31 @@ export function Research() {
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {pub.description}
                   </p>
+
+                  {pub.certificate && (
+                    <a
+                      href={pub.certificate.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/cert mt-5 flex items-center gap-3 rounded-xl border border-border bg-secondary/40 p-3 transition-colors hover:border-primary/40"
+                    >
+                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover/cert:bg-primary group-hover/cert:text-primary-foreground">
+                        <Award className="size-4" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-medium text-foreground">
+                          {pub.certificate.name}
+                        </span>
+                        <span className="block text-xs text-muted-foreground">
+                          {pub.certificate.issuer} · {pub.certificate.date}
+                        </span>
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-primary">
+                        {pub.certificate.urlLabel ?? "View"}
+                        <ExternalLink className="size-3.5" />
+                      </span>
+                    </a>
+                  )}
 
                   {pub.url && (
                     <Button size="sm" variant="outline" className="mt-5" asChild>

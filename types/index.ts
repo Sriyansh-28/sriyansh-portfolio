@@ -71,6 +71,7 @@ export interface Publication {
   date: string;
   description: string;
   url?: string;
+  certificate?: Certificate;
 }
 
 export interface Stat {

@@ -780,11 +780,18 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const PUBLICATIONS: Publication[] = [
   {
     title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
-    status: "Accepted · First Author",
+    status: "Accepted & Presented · First Author",
     venue: "Springer — 1st International Conference on Thermal, Manufacturing & Design (AI/ML Track)",
     date: "Dec. 2026",
     description:
       "Developed a two-stage framework (channel estimation and adaptive modulation) for 6G hospital VLC sensor networks; benchmarked seven models across five seeds (paired Wilcoxon / t-test), achieving a best path-loss RMSE of 0.665 dB with TCN. Applied SHAP for physically consistent per-sensor LOS/NLOS attributions and designed a BER-constrained Double DQN stage for adaptive M-PAM modulation, achieving 7% throughput improvement over tabular Q-learning.",
+    certificate: {
+      name: "Certificate of Presentation",
+      issuer: "iTMD 2026 · NIT Jalandhar",
+      date: "12–13 Dec. 2026",
+      url: "/certificates/itmd-2026-presentation.pdf",
+      urlLabel: "View PDF",
+    },
   },
   {
     title: "Stress Detection Based on Naive Bayes Algorithm",
