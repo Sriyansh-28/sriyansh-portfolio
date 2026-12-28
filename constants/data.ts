@@ -215,8 +215,7 @@ export const PROJECTS: Project[] = [
       { label: "Conditions", value: "6" },
       { label: "Tests", value: "140" },
     ],
-    // The results are in this pull request until it is merged into main.
-    githubUrl: "https://github.com/Sriyansh-28/alignment-invariants/pull/1",
+    githubUrl: "https://github.com/Sriyansh-28/alignment-invariants",
     featured: true,
     accent: "primary",
   },
@@ -512,8 +511,7 @@ export const PROJECTS: Project[] = [
       { label: "2-bit MPKI", value: "49.6" },
       { label: "Accuracy", value: "84.4%" },
     ],
-    // The code is in this pull request until it is merged into main.
-    githubUrl: "https://github.com/Sriyansh-28/ML-CPU-Branch-Predictor/pull/1",
+    githubUrl: "https://github.com/Sriyansh-28/ML-CPU-Branch-Predictor",
     accent: "primary",
   },
   {
