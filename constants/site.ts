@@ -4,17 +4,18 @@ import type { NavItem, SocialLink } from "@/types";
 export const SITE = {
   name: "Sriyansh",
   fullName: "Sriyansh",
-  role: "M.Tech AI Student",
+  role: "Research Engineer",
+  // Shown after "I'm" in the hero, so each one carries its own article.
   roles: [
-    "M.Tech AI Student",
-    "Generative AI Engineer",
-    "LLM Engineer",
-    "RAG Systems Builder",
+    "a research engineer",
+    "an applied scientist",
+    "an AI researcher",
+    "an M.Tech AI student",
   ],
   headline:
-    "Building production-ready LLM applications, RAG systems, and post-training pipelines.",
+    "Research engineering in LLM evaluation, agent memory and explainable deep learning.",
   description:
-    "M.Tech Artificial Intelligence student specializing in Large Language Models, Retrieval-Augmented Generation, Post-Training, and Production AI Systems.",
+    "M.Tech AI student and first-author researcher at NIT Jalandhar, looking for research engineer and applied scientist roles. I run experiments on LLM evaluation, agent memory and explainable deep learning, and I report the results even when the simple baseline wins.",
   location: "India",
   email: "sriyansh.0228@gmail.com",
   url: "https://sriyansh-portfolio1.vercel.app",

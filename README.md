@@ -1,6 +1,6 @@
 # Sriyansh — Portfolio
 
-A world-class, recruiter-focused personal portfolio for an **M.Tech AI Student** working in LLMs and applied AI.
+A world-class, recruiter-focused personal portfolio for an M.Tech AI student moving into **research engineer / applied scientist** roles.
 Minimal, elegant, futuristic and premium — built with the modern React stack and a
 motion-first design language.
 
@@ -65,6 +65,7 @@ Requires **Node.js 18.18+** (Node 20/22 recommended).
 | `npm start`         | Serve the production build        |
 | `npm run lint`      | Run ESLint                        |
 | `npm run type-check`| TypeScript type-check (no emit)   |
+| `npm run commit-activity` | Refresh the commit graph from the public repositories |
 
 ---
 

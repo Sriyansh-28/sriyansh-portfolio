@@ -41,7 +41,7 @@ export function Contact() {
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something"
-          description="Open to AI Engineering roles, research collaborations, and interesting problems. My inbox is always open."
+          description="Open to research engineer and applied scientist roles, and to research collaborations. My inbox is always open."
         />
 
         <div className="mx-auto mt-16 grid max-w-5xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">

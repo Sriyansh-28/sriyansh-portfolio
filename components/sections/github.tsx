@@ -2,23 +2,30 @@
 
 import { motion } from "framer-motion";
 import { GitFork, Github, Star } from "lucide-react";
+import COMMIT_ACTIVITY from "@/constants/commit-activity.json";
 import { GITHUB_STATS, REPOS } from "@/constants/data";
 import { SITE } from "@/constants/site";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 
-const WEEKS = 52;
 const DAYS = 7;
+const activity: Record<string, number> = COMMIT_ACTIVITY.days;
 
-// Deterministic pseudo-random level (0-4) so server and client render identically.
-function level(week: number, day: number): number {
-  const seed = (week * 7 + day) * 2654435761;
-  const v = ((seed ^ (seed >> 13)) >>> 0) % 100;
-  if (v > 88) return 4;
-  if (v > 74) return 3;
-  if (v > 55) return 2;
-  if (v > 32) return 1;
-  return 0;
+// First day of the graph is a Sunday, so every column is one week.
+const WEEKS = Array.from({ length: COMMIT_ACTIVITY.weeks }, (_, w) =>
+  Array.from({ length: DAYS }, (_, d) => {
+    const date = new Date(`${COMMIT_ACTIVITY.from}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + w * DAYS + d);
+    const day = date.toISOString().slice(0, 10);
+    return { day, commits: activity[day] ?? 0 };
+  }).filter(({ day }) => day <= COMMIT_ACTIVITY.to)
+);
+
+function level(commits: number): number {
+  if (commits > 15) return 4;
+  if (commits > 7) return 3;
+  if (commits > 2) return 2;
+  return commits > 0 ? 1 : 0;
 }
 
 const levelClass = [
@@ -36,11 +43,11 @@ export function GitHubSection() {
         <SectionHeading
           eyebrow="Open Source"
           title="Building in public"
-          description="A snapshot of my activity and repositories on GitHub."
+          description="A year of commits, and the six repositories I would open first."
         />
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          {/* Contribution graph */}
+        <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+          {/* Commit graph */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -49,7 +56,7 @@ export function GitHubSection() {
             className="rounded-2xl border border-border bg-card/60 p-6 backdrop-blur"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-semibold">Contribution activity</h3>
+              <h3 className="font-display text-base font-semibold">Commit activity</h3>
               <a
                 href={SITE.github}
                 target="_blank"
@@ -61,30 +68,31 @@ export function GitHubSection() {
               </a>
             </div>
 
-            <div className="no-scrollbar mt-5 overflow-x-auto">
-              <div className="flex gap-[3px]" style={{ minWidth: "max-content" }}>
-                {Array.from({ length: WEEKS }).map((_, w) => (
+            {/* rtl makes narrow screens open on the newest weeks */}
+            <div className="no-scrollbar mt-5 overflow-x-auto [direction:rtl]">
+              <div className="flex gap-[3px] [direction:ltr]" style={{ minWidth: "max-content" }}>
+                {WEEKS.map((week, w) => (
                   <div key={w} className="flex flex-col gap-[3px]">
-                    {Array.from({ length: DAYS }).map((_, d) => {
-                      const lvl = level(w, d);
-                      return (
-                        <motion.span
-                          key={d}
-                          initial={{ opacity: 0, scale: 0.4 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.2, delay: (w * DAYS + d) * 0.001 }}
-                          className={`h-[11px] w-[11px] rounded-[3px] ${levelClass[lvl]}`}
-                          title={`${lvl} contributions`}
-                        />
-                      );
-                    })}
+                    {week.map(({ day, commits }, d) => (
+                      <motion.span
+                        key={day}
+                        initial={{ opacity: 0, scale: 0.4 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.2, delay: (w * DAYS + d) * 0.001 }}
+                        className={`h-[11px] w-[11px] rounded-[3px] ${levelClass[level(commits)]}`}
+                        title={`${day}: ${commits} ${commits === 1 ? "commit" : "commits"}`}
+                      />
+                    ))}
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-end gap-2 text-xs text-muted-foreground">
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <span className="mr-auto">
+                Commits to my public repositories, up to {COMMIT_ACTIVITY.to}
+              </span>
               <span>Less</span>
               {levelClass.map((c, i) => (
                 <span key={i} className={`h-[11px] w-[11px] rounded-[3px] ${c}`} />

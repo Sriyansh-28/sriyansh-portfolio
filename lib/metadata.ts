@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "@/constants/site";
 
-const title = `${SITE.name} — ${SITE.role} · LLMs, RAG & Post-Training`;
+const title = `${SITE.name} — ${SITE.role} · LLM Evaluation, Agent Memory & Applied ML`;
 const description = SITE.description;
 
 export const siteMetadata: Metadata = {
@@ -17,10 +17,13 @@ export const siteMetadata: Metadata = {
   publisher: SITE.name,
   keywords: [
     "Sriyansh",
-    "M.Tech AI Student",
+    "Research Engineer",
+    "Applied Scientist",
+    "AI Researcher",
     "M.Tech Artificial Intelligence",
-    "Generative AI Engineer",
-    "LLM Engineer",
+    "LLM Evaluation",
+    "Experimental Design",
+    "Causal Inference",
     "Large Language Models",
     "Agentic Memory Consolidation",
     "GraphRAG",
@@ -91,7 +94,8 @@ export function personJsonLd() {
     name: SITE.name,
     url: SITE.url,
     email: SITE.email,
-    jobTitle: SITE.role,
+    // The hero names the roles I am looking for; structured data states what I am today.
+    jobTitle: "M.Tech AI Student & Researcher",
     description: SITE.description,
     address: {
       "@type": "PostalAddress",
@@ -108,6 +112,9 @@ export function personJsonLd() {
       },
     ],
     knowsAbout: [
+      "LLM Evaluation",
+      "Experimental Design",
+      "Causal Inference",
       "Large Language Models",
       "Agentic Memory Consolidation",
       "GraphRAG",

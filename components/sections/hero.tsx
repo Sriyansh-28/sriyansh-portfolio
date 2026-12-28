@@ -35,7 +35,7 @@ export function Hero() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
                 </span>
-                Available for AI Engineering roles
+                Open to research engineer &amp; applied scientist roles
               </span>
             </motion.div>
 
@@ -50,7 +50,7 @@ export function Hero() {
               variants={item}
               className="flex min-h-[2.5rem] items-center font-display text-xl font-medium text-muted-foreground sm:text-2xl md:text-3xl"
             >
-              <span className="mr-2 text-foreground">I&apos;m an</span>
+              <span className="mr-2 text-foreground">I&apos;m</span>
               <Typing words={[...SITE.roles]} className="text-gradient font-semibold" />
             </motion.div>
 
@@ -84,7 +84,7 @@ export function Hero() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="size-4 text-accent" />
-                LLMs · RAG · Post-Training
+                LLM evaluation · Agent memory · Explainable ML
               </span>
             </motion.div>
           </motion.div>

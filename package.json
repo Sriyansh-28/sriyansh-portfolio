@@ -2,7 +2,7 @@
   "name": "sriyansh-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Sriyansh — AI/LLM Engineer.",
+  "description": "Personal portfolio of Sriyansh — research engineering and applied ML.",
   "author": "Sriyansh",
   "license": "MIT",
   "scripts": {
@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "commit-activity": "node scripts/commit-activity.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

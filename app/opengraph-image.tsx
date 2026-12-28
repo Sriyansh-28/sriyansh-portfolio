@@ -55,7 +55,7 @@ export default function OpengraphImage() {
               fontSize: 24,
             }}
           >
-            AI · LLMs · RAG · Post-Training
+            LLM evaluation · Agent memory · Explainable ML
           </div>
           <div style={{ display: "flex", color: "#F8FAFC", fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>
             {`Hi, I'm ${SITE.name}.`}

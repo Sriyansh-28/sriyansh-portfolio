@@ -38,7 +38,7 @@ export function Navbar() {
     >
       <nav
         className={cn(
-          "flex w-full max-w-5xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-300",
+          "flex w-full max-w-6xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-300",
           scrolled
             ? "border-border bg-card/70 shadow-lg shadow-black/5 backdrop-blur-xl"
             : "border-transparent bg-transparent"

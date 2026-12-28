@@ -20,8 +20,8 @@ export function Projects() {
       <div className="container">
         <SectionHeading
           eyebrow="Featured Work"
-          title="Projects I've shipped"
-          description="End-to-end AI systems — from fine-tuning and retrieval to evaluation, CI/CD and deployment."
+          title="Research & engineering"
+          description="What I tested, what happened, and where the code is. Some of these are null results."
         />
 
         <div className="mt-10 flex flex-wrap justify-center gap-2">
@@ -45,7 +45,7 @@ export function Projects() {
           ))}
         </div>
 
-        <motion.div layout className="mt-12 grid gap-6 lg:grid-cols-2">
+        <motion.div layout className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => (
               <ProjectCard key={project.id} project={project} />
@@ -129,7 +129,7 @@ function ProjectCard({ project }: { project: Project }) {
 
         {/* certificates */}
         {project.certificates && project.certificates.length > 0 && (
-          <div className="mt-5 grid gap-2.5">
+          <div className="mt-5 grid grid-cols-1 gap-2.5">
             {project.certificates.map((cert) => (
               <a
                 key={cert.name}

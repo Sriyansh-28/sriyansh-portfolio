@@ -19,6 +19,7 @@ import type {
   Stat,
   Repo,
 } from "@/types";
+import COMMIT_ACTIVITY from "@/constants/commit-activity.json";
 
 /* -------------------------------------------------------------------------- */
 /*                            Experience Timeline                             */
@@ -61,11 +62,11 @@ export const TIMELINE: TimelineItem[] = [
   {
     id: "projects",
     period: "2024 — Present",
-    title: "Flagship AI & GPU Engineering Systems",
+    title: "Research & Engineering Projects",
     organization: "Independent & Open Source",
     description:
-      "Built an entity-graph long-term memory consolidation system for LLM assistants (92.5% eval accuracy, live Next.js 15 inspector) and an H100 GPU multilingual entity-resolution pipeline matching 1.73M records across US, India & France (0.9895 macro F0.5).",
-    tags: ["Agentic Memory", "NVIDIA H100", "RAG & Post-Training"],
+      "Tested entity-graph memory for LLM assistants against RAG (92.5% vs. 77.5% on 40 probes), built an H100 entity-resolution pipeline over 1.73M records (0.9895 validation macro F0.5), and deployed a failure detector for a metro compressor where a one-line rule beat the model on false alarms.",
+    tags: ["LLM Evaluation", "NVIDIA H100", "Applied ML"],
     icon: FolderGit2,
     highlight: true,
   },
@@ -100,9 +101,9 @@ export const PROJECTS: Project[] = [
     id: "memory-lab",
     title: "Long-Term Memory Consolidation for LLM Assistants",
     category: "RAG",
-    tagline: "Entity-graph memory & temporal fact supersession that beats episodic RAG under a 4k token budget.",
+    tagline: "Does consolidated graph memory beat simpler baselines when a user changes their mind? In a small run, yes.",
     description:
-      "Built an evaluation harness and consolidated entity-graph memory system over 60 multi-turn sessions (160 probes) under a 4,000-token budget. Deterministic entity resolution (alias union-merging) and temporal fact supersession on a NetworkX MultiDiGraph achieve 92.5% accuracy — beating hybrid BM25+BGE RAG (77.5%) and full-history (65.0%). Includes a seeded temporal user simulator with realization/leak checks, a surface-form + LLM-judge audit pipeline, and a stateless Next.js 15 live memory inspector backed by shared Python/TypeScript graph fixtures.",
+      "Built an evaluation harness and a consolidated entity-graph memory system, then compared four memory systems on the same 40 probes over 60 simulated sessions, each with a 4,000-token budget. Merging aliases and marking outdated facts as superseded on a NetworkX MultiDiGraph reached 92.5% accuracy, against 77.5% for hybrid BM25+BGE RAG and 65.0% for full history. With two simulated users the comparison is underpowered (Wilcoxon p = 0.18), and plain RAG was better on preferences that never changed. Includes a seeded temporal user simulator with realization/leak checks, a surface-form + LLM-judge audit pipeline, and a stateless Next.js 15 live memory inspector backed by shared Python/TypeScript graph fixtures.",
     field: "Agentic Memory Consolidation · GraphRAG · Hybrid Retrieval",
     application:
       "Gives conversational AI assistants coherent long-horizon memory across dozens of sessions — resolving aliases, superseding outdated facts, and avoiding stale preferences within strict context-window budgets.",
@@ -117,15 +118,15 @@ export const PROJECTS: Project[] = [
       "Vitest",
     ],
     highlights: [
-      "92.5% accuracy over 60 sessions (160 probes) vs. 77.5% hybrid BM25+BGE RAG & 65.0% full-history",
+      "92.5% on 40 probes over 60 sessions vs. 77.5% hybrid BM25+BGE RAG & 65.0% full history",
       "Deterministic alias union-merging & temporal supersession lift cross-alias recall from 37.5% to 87.5% (+50.0 pp)",
-      "100.0% accuracy on changed-preference & stale-fact probes (vs. 75.0% episodic RAG) and 87.5% on long-horizon preferences",
+      "100% on changed-preference and stale-fact probes (RAG: 87.5% and 75%), but RAG wins on unchanged preferences, 93.8% to 87.5%",
       "Seeded temporal user simulator, surface-form + LLM-judge audit, and live Next.js 15 memory inspector",
     ],
     metrics: [
       { label: "Eval Accuracy", value: "92.5%" },
       { label: "Cross-Alias Lift", value: "+50.0 pp" },
-      { label: "Session Probes", value: "160" },
+      { label: "Probes per System", value: "40" },
     ],
     githubUrl: "https://github.com/Sriyansh-28/memory-lab",
     liveUrl: "https://memory-lab-eight.vercel.app",
@@ -138,7 +139,7 @@ export const PROJECTS: Project[] = [
     category: "ML Systems",
     tagline: "H100 GPU pipeline matching 1.73M business records across US, India & France at 0.9895 macro F0.5.",
     description:
-      "Built an NVIDIA H100 GPU pipeline matching 1.73M business records across the US, India, and France using n-gram bi-encoders, XGBoost stacking, and a stage-2 model — achieving 0.9895 macro F0.5 (99.86% precision). XGBoost pruning and pre-filtering reduced candidate pairs from 86.6M to 6.6M (12.6×) while retaining 98.8% of true matches, and confident pseudo-labeling adapted multilingual-e5 cross-encoders to an unlabeled French split (implied French F0.5: 0.86 → 0.93), reaching a 0.988295 leaderboard score (Rank 206 / 90,000 teams in Amazon ML Challenge 2026).",
+      "Built an NVIDIA H100 GPU pipeline matching 1.73M business records across the US, India, and France using n-gram bi-encoders, XGBoost stacking, and a stage-2 model — achieving 0.9895 macro F0.5 on validation (99.86% precision). XGBoost pruning and pre-filtering reduced candidate pairs from 86.6M to 6.6M (12.6×) with the pruner keeping 98.8% of true matches on validation, and confident pseudo-labeling adapted multilingual-e5 cross-encoders to an unlabeled French split (implied French F0.5: 0.86 → 0.93), and the team submission, which merged this pipeline with a teammate's system, scored 0.988295 on the leaderboard (Rank 206 / 90,000 teams in Amazon ML Challenge 2026).",
     field: "Entity Resolution · Multilingual NLP · GPU HPC Systems",
     application:
       "Powers large-scale catalog deduplication, cross-border merchant matching, and master data management across millions of noisy multilingual records where precision and candidate-pruning throughput matter.",
@@ -152,60 +153,43 @@ export const PROJECTS: Project[] = [
       "PBS",
     ],
     highlights: [
-      "Matches 1.73M records across US, India & France at 0.9895 macro F0.5 (99.86% precision)",
+      "Matches 1.73M records across US, India & France at 0.9895 validation macro F0.5 (99.86% precision)",
       "12.6× candidate pruning (86.6M → 6.6M pairs) with 98.8% true-match recall via XGBoost pre-filtering",
       "Pseudo-label adaptation of multilingual-e5 cross-encoders lifts unlabeled French F0.5 from 0.86 to 0.93",
-      "0.988295 leaderboard score via confidence-based ensembling & per-source constraints (Top 0.23% of 90k teams)",
+      "0.988295 leaderboard score as a team ensemble with a teammate's system (Top 0.23% of 90k teams)",
     ],
     metrics: [
-      { label: "Macro F0.5", value: "0.9895" },
+      { label: "Validation F0.5", value: "0.9895" },
       { label: "Pair Pruning", value: "12.6×" },
-      { label: "LB Score", value: "0.988295" },
+      { label: "Team LB Score", value: "0.988295" },
     ],
     githubUrl: "https://github.com/Sriyansh-28/multilingual-entity-resolution-h100",
     featured: true,
     accent: "accent",
   },
   {
-    id: "responsible-ai",
-    title: "Responsible AI & AI Ethics",
-    category: "Alignment",
-    tagline: "Formal grounding in AI ethics, fairness, and responsible deployment.",
+    id: "tcn-shap-thesis",
+    title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
+    category: "Research",
+    tagline: "Accepted first-author Springer paper — TCN channel estimation, SHAP attributions & Double DQN adaptive modulation.",
     description:
-      "Alongside building AI systems, I've invested in the ethics and governance side of the field — how to deploy models responsibly, weigh fairness and transparency, and reason about the societal impact of AI. This focus is backed by completed university-level coursework in AI ethics and the responsible use of AI, both independently verifiable.",
-    field: "AI Ethics · Responsible AI · Governance",
+      "Developed a two-stage framework (channel estimation and adaptive modulation) for 6G hospital VLC medical body sensor networks (Accepted, Springer — 1st Int'l Conference on Thermal, Manufacturing & Design, AI/ML Track, Dec. 2026). Benchmarked seven models across five seeds with paired Wilcoxon / t-tests, achieving 0.665 dB path-loss RMSE with TCN, physically consistent per-sensor LOS/NLOS SHAP attributions, and a BER-constrained Double DQN stage with 7% throughput improvement over tabular Q-learning.",
+    field: "Explainable AI · Deep Learning · Reinforcement Learning",
     application:
-      "The judgment layer behind trustworthy AI — knowing not just how to ship a model, but whether and when to, and how to keep it fair, transparent and accountable. Increasingly a hard requirement on serious AI and safety teams.",
-    stack: [
-      "AI Ethics",
-      "Responsible AI",
-      "Fairness",
-      "Transparency",
-      "Accountability",
-      "AI Governance",
-    ],
+      "Trustworthy, interpretable wireless channel modeling and adaptive modulation for safety-critical 6G hospital body-sensor networks.",
+    stack: ["Python", "PyTorch", "TCN", "Double DQN", "SHAP", "LSTM/GRU", "Wilcoxon / t-test"],
     highlights: [
-      "University of Helsinki — Ethics of AI (2 ECTS), verifiable via MOOC.fi",
-      "Responsible Use of AI in Education — certificate of completion",
-      "Grounds every project in fairness, transparency and accountability",
+      "Accepted First-Author paper at Springer (Dec. 2026, AI/ML Track)",
+      "Benchmarked 7 models across 5 seeds — best path-loss RMSE of 0.665 dB with TCN",
+      "SHAP identifies physically consistent per-sensor LOS/NLOS feature attributions",
+      "BER-constrained Double DQN adaptive M-PAM modulation (+7% throughput over tabular Q-learning)",
     ],
-    certificates: [
-      {
-        name: "Ethics of AI",
-        issuer: "University of Helsinki · MOOC.fi",
-        date: "July 2026",
-        detail: "2 ECTS online course",
-        url: "https://certificates.mooc.fi/validate/f21gb4uxmqw",
-        urlLabel: "Verify",
-      },
-      {
-        name: "Responsible Use of AI in Education",
-        issuer: "Certificate of Completion",
-        date: "July 2026",
-        url: "/certificates/responsible-ai-in-education.pdf",
-        urlLabel: "View PDF",
-      },
+    metrics: [
+      { label: "Best RMSE", value: "0.665 dB" },
+      { label: "Throughput", value: "+7%" },
+      { label: "Venue", value: "Springer" },
     ],
+    githubUrl: "https://github.com/Sriyansh-28/TCN_SHAP_VLC_MBSN_Thesis-Implementation",
     featured: true,
     accent: "primary",
   },
@@ -231,7 +215,8 @@ export const PROJECTS: Project[] = [
       { label: "Conditions", value: "6" },
       { label: "Tests", value: "140" },
     ],
-    githubUrl: "https://github.com/Sriyansh-28/alignment-invariants",
+    // The results are in this pull request until it is merged into main.
+    githubUrl: "https://github.com/Sriyansh-28/alignment-invariants/pull/1",
     featured: true,
     accent: "primary",
   },
@@ -241,7 +226,7 @@ export const PROJECTS: Project[] = [
     category: "Research",
     tagline: "Do learned representations actually beat classic causal ML? A fair-fight benchmark.",
     description:
-      "A reproducible benchmark asking whether neural representation learning improves heterogeneous treatment-effect (CATE) estimation over classic meta-learners (S/T/X-learners) — on the semi-synthetic IHDP dataset and a controlled synthetic data-generating process where confounding strength and treatment imbalance are dialed independently. The honest finding: under equal tuning budgets a tuned X-Learner matches or beats a TARNet-style neural model, and an apparent 'neural wins under high confounding' effect vanished once both got fair hyper-parameter selection.",
+      "A reproducible benchmark asking whether neural representation learning improves heterogeneous treatment-effect (CATE) estimation over classic meta-learners (S/T/X-learners) — on the semi-synthetic IHDP dataset and a controlled synthetic data-generating process where confounding strength and treatment imbalance are dialed independently. It depends on the data. On the synthetic data, with equal tuning budgets, a tuned X-Learner matches or beats a TARNet-style neural model, and an apparent 'neural wins under high confounding' effect vanished. On IHDP the neural model wins (PEHE 1.40 vs. 3.75).",
     field: "Causal Inference · Representation Learning · Experimental Rigor",
     application:
       "The evaluation discipline behind uplift modeling and individualized decisions — who actually benefits from a treatment, offer, or intervention — used across healthcare, economics and policy, with honest testing of when the heavier model is even worth it.",
@@ -249,7 +234,7 @@ export const PROJECTS: Project[] = [
     highlights: [
       "Four CATE estimators: S/T/X-learners vs. a TARNet-style neural model",
       "IHDP + a controlled synthetic DGP with tunable confounding & imbalance",
-      "Fair-fight result: tuned X-Learner matches/beats neural under equal budgets",
+      "Equal tuning budgets: the X-Learner matches or beats the neural model on synthetic data, and loses on IHDP",
       "30-seed protocol, PEHE metric, paired Wilcoxon tests with Holm-Bonferroni",
     ],
     metrics: [
@@ -260,6 +245,101 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Sriyansh-28/causal-representation-learning",
     featured: true,
     accent: "accent",
+  },
+  {
+    id: "machine-monitor",
+    title: "Machine Monitor — Failure Detection on a Metro Compressor",
+    category: "ML Systems",
+    tagline: "A one-line rule caught as many failures as my model with fewer false alarms, so the rule shipped.",
+    description:
+      "A service that stores sensor readings, notices when a machine starts to fail and opens an alert that says why. On seven months of real readings from a metro train's air compressor (MetroPT-3), I compared a one-line rule with a multivariate model, using rules for success that I wrote down before scoring. Both caught all four reported air leaks; the rule raised 8 false alarms, the model 12. Three of the rule's four alerts opened after the failure had begun, so it detects failures early rather than predicting them.",
+    field: "Anomaly Detection · Time Series · ML Systems",
+    application:
+      "Condition monitoring for equipment, where late, repeated and missing data break more systems than the model does.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "pytest", "Vercel"],
+    highlights: [
+      "Success criteria fixed before scoring; four failures reported as counts, never a percentage",
+      "Training and the live service share one set of feature code",
+      "Repeated, late or shuffled readings end in exactly the same rows as a clean replay",
+      "CI rebuilds every published result from the original data and fails if a number changes",
+    ],
+    metrics: [
+      { label: "Failures Caught", value: "4 of 4" },
+      { label: "Rule: False Alarms / Wk", value: "0.58" },
+      { label: "Model: False Alarms / Wk", value: "0.87" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/machine-monitor",
+    liveUrl: "https://machine-monitor-teal.vercel.app",
+    featured: true,
+    accent: "accent",
+  },
+  {
+    id: "seti-signals",
+    title: "SETI Signal Classification — Hack4Hack 2026",
+    category: "Research",
+    tagline: "Trained on one radio telescope, tested on another.",
+    description:
+      "Our team's Round 2 entry: sort radio telescope observations into nine classes, with training data from Green Bank and test data from the noisier Parkes telescope. Early gains in cross-validation did nothing on the leaderboard. Measuring the shift between the telescopes, then simulating Parkes-like noise in training, moved the score. The final models combine physics features, CNNs and a stacked ensemble.",
+    field: "Signal Classification · Domain Shift · Ensembling",
+    application:
+      "Any model trained on one instrument and used on another, such as sensors, scanners or microphones.",
+    stack: ["Python", "PyTorch", "LightGBM", "NVIDIA A100", "PBS"],
+    highlights: [
+      "Public macro-F1 0.8802, 21st of 631 teams, as Team Lead",
+      "Measured the shift first: Parkes noise is 1.31× Green Bank's, and drift slopes are 0.64×",
+      "Drift-track search, pulsar de-dispersion and scintillation features fed to LightGBM and CNNs",
+      "Uploads that did not help are listed in the README too",
+    ],
+    metrics: [
+      { label: "Public Macro-F1", value: "0.8802" },
+      { label: "Classes", value: "9" },
+      { label: "Rank", value: "21 / 631" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/hack4hack-r2-signal-hunters",
+    featured: true,
+    accent: "primary",
+  },
+  {
+    id: "responsible-ai",
+    title: "Responsible AI & AI Ethics",
+    category: "Alignment",
+    tagline: "Formal grounding in AI ethics, fairness, and responsible deployment.",
+    description:
+      "Alongside building AI systems, I've invested in the ethics and governance side of the field — how to deploy models responsibly, weigh fairness and transparency, and reason about the societal impact of AI. I completed the University of Helsinki's Ethics of AI course, which can be verified online, and a course on responsible use of AI in education.",
+    field: "AI Ethics · Responsible AI · Governance",
+    application:
+      "The judgment layer behind trustworthy AI — knowing not just how to ship a model, but whether and when to, and how to keep it fair, transparent and accountable. Increasingly a hard requirement on serious AI and safety teams.",
+    stack: [
+      "AI Ethics",
+      "Responsible AI",
+      "Fairness",
+      "Transparency",
+      "Accountability",
+      "AI Governance",
+    ],
+    highlights: [
+      "University of Helsinki — Ethics of AI (2 ECTS), verifiable via MOOC.fi",
+      "Responsible Use of AI in Education — certificate of completion",
+    ],
+    certificates: [
+      {
+        name: "Ethics of AI",
+        issuer: "University of Helsinki · MOOC.fi",
+        date: "July 2026",
+        detail: "2 ECTS online course",
+        url: "https://certificates.mooc.fi/validate/f21gb4uxmqw",
+        urlLabel: "Verify",
+      },
+      {
+        name: "Responsible Use of AI in Education",
+        issuer: "Certificate of Completion",
+        date: "July 2026",
+        url: "/certificates/responsible-ai-in-education.pdf",
+        urlLabel: "View PDF",
+      },
+    ],
+    featured: true,
+    accent: "primary",
   },
   {
     id: "agentguard",
@@ -285,6 +365,7 @@ export const PROJECTS: Project[] = [
       { label: "Stage", value: "Prototype" },
     ],
     githubUrl: "https://github.com/Sriyansh-28/Agentic-Commerce-Control-Plane",
+    liveUrl: "https://agentguard-ochre.vercel.app",
     featured: true,
     accent: "primary",
   },
@@ -359,87 +440,28 @@ export const PROJECTS: Project[] = [
     accent: "accent",
   },
   {
-    id: "docuask",
-    title: "DocuAsk — Full-Stack Document Q&A",
-    category: "RAG",
-    tagline: "Upload a PDF, ask questions, get answers with sources — and telemetry.",
-    description:
-      "A full-stack document Q&A web app (React + FastAPI). Upload a PDF or paste text, ask questions in chat, and get an answer with the source passage shown underneath. Retrieval is a lightweight hybrid of BM25 + FAISS cosine over TF-IDF vectors — no heavyweight model, so it runs with zero credentials and gracefully falls back to extractive answers when no LLM key is set. A live dashboard reads SQLite for total questions, median latency and thumbs-up rate.",
-    field: "Applied AI · Full-Stack Engineering · Product",
-    application:
-      "A blueprint for shipping AI document assistants as real products — support portals, SaaS knowledge tools — where source attribution, feedback and usage telemetry drive trust and iteration.",
-    stack: ["React", "Vite", "FastAPI", "BM25", "FAISS", "TF-IDF", "SQLite", "Docker", "pytest", "GitHub Actions"],
-    highlights: [
-      "Shipped & live: containerized, CI-gated on every push, tested end-to-end",
-      "Hybrid BM25 + FAISS-over-TF-IDF retrieval — runs with zero credentials",
-      "Answers show the exact source passage; 👍/👎 feedback loop",
-      "Live SQLite-backed telemetry dashboard (questions, latency, approval)",
-    ],
-    metrics: [
-      { label: "Status", value: "Live" },
-      { label: "CI", value: "On push" },
-      { label: "Answers", value: "Cited" },
-    ],
-    githubUrl: "https://github.com/Sriyansh-28/docuask",
-    liveUrl: "https://docuask-production-c732.up.railway.app",
-    featured: true,
-    accent: "accent",
-  },
-  {
-    id: "rag-doc-qa",
-    title: "RAG Document Question-Answering",
-    category: "RAG",
-    tagline: "Semantic search over your documents with grounded, cited answers.",
-    description:
-      "A retrieval-augmented generation pipeline that answers natural-language questions over custom document collections. Ingests PDF, DOCX, TXT, Markdown and CSV, chunks with overlap, embeds via Sentence-Transformers (all-MiniLM-L6-v2), indexes in FAISS, and grounds an LLM on the top-k passages to reduce hallucinations — all wrapped in a Streamlit app.",
-    field: "NLP · Semantic Search · Vector Retrieval",
-    application:
-      "A ready-to-deploy research and support assistant — point it at any corpus and query it in plain language, with citations back to the source chunk. Deployable one-click to Hugging Face Spaces or Render.",
-    stack: [
-      "LangChain",
-      "Sentence-Transformers",
-      "FAISS",
-      "Streamlit",
-      "PyPDF",
-      "HuggingFace",
-    ],
-    highlights: [
-      "Multi-format ingestion (PDF, DOCX, TXT, MD, CSV)",
-      "Recursive chunking (800 chars / 150 overlap) + MiniLM embeddings",
-      "Grounding prompts keep answers traceable to sources",
-      "Evaluated with recall@k, MRR, groundedness & latency",
-    ],
-    metrics: [
-      { label: "Embeddings", value: "MiniLM" },
-      { label: "Index", value: "FAISS" },
-      { label: "UI", value: "Streamlit" },
-    ],
-    githubUrl: "https://github.com/Sriyansh-28/RAG-Based-Document-Question-Answering-System",
-    accent: "primary",
-  },
-  {
-    id: "llm-eval-pipeline",
-    title: "Automated LLM Test & Evaluation Pipeline",
+    id: "llm-gateway",
+    title: "LLM Gateway with a Release Gate",
     category: "LLM Ops",
-    tagline: "A CI-grade harness for testing and benchmarking LLM systems.",
+    tagline: "Blocks a routing change if it might make answers worse.",
     description:
-      "A Python framework for automated testing, evaluation, benchmark execution and performance analysis of LLM systems. It turns subjective 'does the model still work?' checks into repeatable, quantitative runs — the guardrail you need before shipping a prompt, model or pipeline change.",
-    field: "LLM Evaluation · MLOps · Quality Engineering",
+      "One OpenAI-compatible API in front of several LLM providers, with fallback, budgets per key and a record of every call. The part I built it for is the gate: moving a job to a cheaper model has to pass a paired bootstrap on 160 recorded cases before release. The cases are written, but no replies from real models are recorded yet, so for now the gate blocks every change to those routes.",
+    field: "LLM Evaluation · Statistical Testing · Backend",
     application:
-      "Acts as a CI gate for LLM applications — catch regressions when you swap models, tune prompts, or upgrade a RAG pipeline, so teams ship changes with evidence instead of vibes.",
-    stack: ["Python", "Pytest", "Benchmarking", "Metrics", "Evaluation", "CI"],
+      "Teams that switch models to save money and want evidence that answers did not get worse.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Docker", "GitHub Actions"],
     highlights: [
-      "Automated LLM testing and benchmark execution",
-      "Quantitative performance analysis and reporting",
-      "Repeatable, regression-catching evaluation runs",
-      "Pluggable across models and pipelines",
+      "A change passes only if the data rules out a drop of 5 points or more, including with a provider down",
+      "Cases are scored by code, not by another LLM",
+      "Private requests never reach a provider that may use what it is sent",
+      "Adds 8.8 ms (median, one caller); at 50 callers calls queue and it adds 320 ms",
     ],
     metrics: [
-      { label: "Focus", value: "Eval" },
-      { label: "Runs", value: "Automated" },
-      { label: "Use", value: "CI Gate" },
+      { label: "Eval Cases", value: "160" },
+      { label: "Max Drop Allowed", value: "< 5 pts" },
+      { label: "Added Latency", value: "8.8 ms" },
     ],
-    githubUrl: "https://github.com/Sriyansh-28/Automated-Test-Evaluation-Pipeline-for-LLM-Systems",
+    githubUrl: "https://github.com/Sriyansh-28/llm-gateway",
     accent: "accent",
   },
   {
@@ -469,54 +491,111 @@ export const PROJECTS: Project[] = [
     accent: "primary",
   },
   {
-    id: "tcn-shap-thesis",
-    title: "Explainable Deep Learning for VLC-Based Medical Body Sensor Networks",
-    category: "Research",
-    tagline: "Accepted first-author Springer paper — TCN channel estimation, SHAP attributions & Double DQN adaptive modulation.",
+    id: "ml-cpu-branch-predictor",
+    title: "ML CPU Branch Predictor",
+    category: "ML Systems",
+    tagline: "A learned perceptron against the predictors CPUs actually use.",
     description:
-      "Developed a two-stage framework (channel estimation and adaptive modulation) for 6G hospital VLC medical body sensor networks (Accepted, Springer — 1st Int'l Conference on Thermal, Manufacturing & Design, AI/ML Track, Dec. 2026). Benchmarked seven models across five seeds with paired Wilcoxon / t-tests, achieving 0.665 dB path-loss RMSE with TCN, physically consistent per-sensor LOS/NLOS SHAP attributions, and a BER-constrained Double DQN stage with 7% throughput improvement over tabular Q-learning.",
-    field: "Explainable AI · Deep Learning · Reinforcement Learning",
+      "Compares a PyTorch perceptron branch predictor with the classical 2-bit and gshare predictors under the same online protocol: predict first, then learn from the outcome. On a held-out part of a 200,000-branch synthetic trace, the perceptron mispredicts 31.3 times per 1,000 instructions, against 49.6 for 2-bit and 56.8 for gshare. The trace is generated, not recorded from a real CPU.",
+    field: "Machine Learning · Computer Architecture",
     application:
-      "Trustworthy, interpretable wireless channel modeling and adaptive modulation for safety-critical 6G hospital body-sensor networks.",
-    stack: ["Python", "PyTorch", "TCN", "Double DQN", "SHAP", "LSTM/GRU", "Wilcoxon / t-test"],
+      "Branch prediction decides how often a CPU pipeline stalls. The same online, leak-free setup fits any problem where a model has to predict before it sees the answer.",
+    stack: ["Python", "PyTorch", "pytest", "YAML configs", "GitHub Actions"],
     highlights: [
-      "Accepted First-Author paper at Springer (Dec. 2026, AI/ML Track)",
-      "Benchmarked 7 models across 5 seeds — best path-loss RMSE of 0.665 dB with TCN",
-      "SHAP identifies physically consistent per-sensor LOS/NLOS feature attributions",
-      "BER-constrained Double DQN adaptive M-PAM modulation (+7% throughput over tabular Q-learning)",
+      "Perceptron: 84.4% accuracy vs. 75.2% (2-bit) and 71.6% (gshare)",
+      "About 37% fewer mispredictions per 1,000 instructions than 2-bit",
+      "All predictors share one interface and one online evaluator",
+      "Explains why gshare loses to 2-bit on this loop-heavy trace",
     ],
     metrics: [
-      { label: "Best RMSE", value: "0.665 dB" },
-      { label: "Throughput", value: "+7%" },
-      { label: "Venue", value: "Springer" },
+      { label: "MPKI", value: "31.3" },
+      { label: "2-bit MPKI", value: "49.6" },
+      { label: "Accuracy", value: "84.4%" },
     ],
-    githubUrl: "https://github.com/Sriyansh-28/TCN_SHAP_VLC_MBSN_Thesis-Implementation",
-    featured: true,
+    // The code is in this pull request until it is merged into main.
+    githubUrl: "https://github.com/Sriyansh-28/ML-CPU-Branch-Predictor/pull/1",
     accent: "primary",
   },
   {
-    id: "stress-detection",
-    title: "Stress Detection Using Machine Learning",
-    category: "Research",
-    tagline: "Published research — probabilistic stress detection with Naive Bayes.",
+    id: "docuask",
+    title: "DocuAsk — Full-Stack Document Q&A",
+    category: "RAG",
+    tagline: "Upload a PDF, ask questions, see the passage each answer came from.",
     description:
-      "The machine-learning work behind my peer-reviewed IJRASET publication: a Naive Bayes classifier that detects stress from behavioural signals, with feature engineering and evaluation on real-world data. A compact, well-understood model applied to a meaningful health problem.",
-    field: "Applied Machine Learning · Health · Classification",
+      "A full-stack document Q&A web app (React + FastAPI). Upload a PDF or paste text, ask questions in chat, and get an answer with the source passage shown underneath. Retrieval is a lightweight hybrid of BM25 + FAISS cosine over TF-IDF vectors — no heavyweight model, so it runs with zero credentials and gracefully falls back to extractive answers when no LLM key is set. A dashboard reads SQLite for total questions, median latency and thumbs-up rate. Search quality has not been measured yet; an evaluation set is the next step.",
+    field: "Applied AI · Full-Stack Engineering · Product",
     application:
-      "A lightweight approach to early stress and well-being screening from behavioural data — the kind of model that can run cheaply inside wellness apps or preventive-health tools.",
-    stack: ["Python", "Scikit-learn", "Naive Bayes", "Pandas", "NumPy", "Jupyter"],
+      "A blueprint for shipping AI document assistants as real products — support portals, SaaS knowledge tools — where source attribution, feedback and usage telemetry drive trust and iteration.",
+    stack: ["React", "Vite", "FastAPI", "BM25", "FAISS", "TF-IDF", "SQLite", "Docker", "pytest", "GitHub Actions"],
     highlights: [
-      "Peer-reviewed and published in IJRASET (April 2023)",
-      "Probabilistic Naive Bayes classifier",
-      "Feature engineering on behavioural signals",
-      "Evaluated on real-world data",
+      "One container that runs in 512 MB; CI tests it and measures its memory on every push",
+      "Hybrid BM25 + FAISS-over-TF-IDF retrieval — runs with zero credentials",
+      "Answers show the exact source passage; 👍/👎 feedback loop",
+      "SQLite-backed telemetry dashboard (questions, latency, approval)",
     ],
     metrics: [
-      { label: "Status", value: "Published" },
-      { label: "Model", value: "Naive Bayes" },
-      { label: "Venue", value: "IJRASET" },
+      { label: "Runs in", value: "512 MB" },
+      { label: "CI", value: "On push" },
+      { label: "Answers", value: "Sourced" },
     ],
-    githubUrl: "https://github.com/Sriyansh-28/Stress-Detection-Using-ML",
+    githubUrl: "https://github.com/Sriyansh-28/docuask",
+    accent: "accent",
+  },
+  {
+    id: "rag-doc-qa",
+    title: "RAG Document Question-Answering",
+    category: "RAG",
+    tagline: "Semantic search over your documents, with the source file shown for each answer.",
+    description:
+      "A retrieval-augmented generation pipeline that answers natural-language questions over custom document collections. Ingests PDF, DOCX, TXT, Markdown and CSV, chunks with overlap, embeds via Sentence-Transformers (all-MiniLM-L6-v2), indexes in FAISS, and grounds an LLM on the top-k passages to reduce hallucinations — all wrapped in a Streamlit app.",
+    field: "NLP · Semantic Search · Vector Retrieval",
+    application:
+      "A ready-to-deploy research and support assistant — point it at any corpus and query it in plain language, with citations back to the source chunk. Runs locally as a Streamlit app.",
+    stack: [
+      "LangChain",
+      "Sentence-Transformers",
+      "FAISS",
+      "Streamlit",
+      "PyPDF",
+      "HuggingFace",
+    ],
+    highlights: [
+      "Multi-format ingestion (PDF, DOCX, TXT, MD, CSV)",
+      "Recursive chunking (800 chars / 150 overlap) + MiniLM embeddings",
+      "Grounding prompts keep answers traceable to sources",
+      "Multi-document indexing with source file references",
+    ],
+    metrics: [
+      { label: "Embeddings", value: "MiniLM" },
+      { label: "Index", value: "FAISS" },
+      { label: "UI", value: "Streamlit" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/RAG-Based-Document-Question-Answering-System",
+    accent: "primary",
+  },
+  {
+    id: "llm-eval-pipeline",
+    title: "LLM Regression Test Runner",
+    category: "LLM Ops",
+    tagline: "Send the same questions to an LLM endpoint after every change and see what broke.",
+    description:
+      "A small Python runner that sends a fixed set of questions to an LLM or RAG endpoint, checks each answer for expected concepts, and writes a pass/fail CSV. Scoring is keyword overlap against a threshold, so it catches missing content, not subtle wording errors. It also runs with mock answers when no backend is up.",
+    field: "LLM Evaluation · Regression Testing",
+    application:
+      "A quick check after a prompt, model or backend change: rerun the same cases and compare the reports.",
+    stack: ["Python", "REST", "JSON test cases", "CSV reports"],
+    highlights: [
+      "Reusable test cases stored as JSON",
+      "Keyword-overlap scoring with a per-case threshold",
+      "CSV report with matched and missing keywords",
+      "Command-line run, with a mock mode",
+    ],
+    metrics: [
+      { label: "Scoring", value: "Keywords" },
+      { label: "Cases", value: "JSON" },
+      { label: "Reports", value: "CSV" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/Automated-Test-Evaluation-Pipeline-for-LLM-Systems",
     accent: "accent",
   },
   {
@@ -570,36 +649,41 @@ export const PROJECTS: Project[] = [
     accent: "accent",
   },
   {
-    id: "ml-cpu-branch-predictor",
-    title: "ML CPU Branch Predictor",
-    category: "ML Systems",
-    tagline: "Framing CPU branch prediction as a machine-learning problem.",
+    id: "stress-detection",
+    title: "Stress Detection Using Machine Learning",
+    category: "Research",
+    tagline: "Published research — probabilistic stress detection with Naive Bayes.",
     description:
-      "An exploratory project that applies machine learning to CPU branch prediction — the classic computer-architecture problem of guessing which way a conditional branch will go so the processor pipeline can keep running without stalls. It treats branch outcomes as a sequence-prediction task and sits at the intersection of applied ML and low-level systems.",
-    field: "Machine Learning · Computer Architecture",
+      "The machine-learning work behind my peer-reviewed IJRASET publication: a Naive Bayes classifier that detects stress from physiological data, covering preprocessing, feature extraction and classification. A compact, well-understood model applied to a meaningful health problem.",
+    field: "Applied Machine Learning · Health · Classification",
     application:
-      "Branch prediction is fundamental to CPU performance — better predictors mean fewer pipeline stalls. Framing it as an ML problem explores how learned models stack up against the classical hardware predictors baked into modern processors.",
-    stack: ["Python", "Machine Learning", "Computer Architecture"],
+      "A lightweight approach to early stress and well-being screening from physiological data — the kind of model that can run cheaply inside wellness apps or preventive-health tools.",
+    stack: ["Python", "Scikit-learn", "Naive Bayes", "Pandas", "NumPy", "Jupyter"],
     highlights: [
-      "Applies ML models to the branch-prediction problem",
-      "Explores learned predictors vs. classical hardware schemes",
-      "Bridges machine learning and low-level computer architecture",
+      "Peer-reviewed and published in IJRASET (April 2023)",
+      "Probabilistic Naive Bayes classifier",
+      "Preprocessing and feature extraction on physiological data",
     ],
-    githubUrl: "https://github.com/Sriyansh-28/ML-CPU-Branch-Predictor",
-    accent: "primary",
+    metrics: [
+      { label: "Status", value: "Published" },
+      { label: "Model", value: "Naive Bayes" },
+      { label: "Venue", value: "IJRASET" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/Stress-Detection-Using-ML",
+    accent: "accent",
   },
 ];
 
 export const PROJECT_FILTERS = [
   "All",
+  "Research",
   "Alignment",
-  "Post-Training",
+  "ML Systems",
   "RAG",
   "LLM Ops",
+  "Post-Training",
   "Forecasting",
-  "Research",
   "Analytics",
-  "ML Systems",
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -660,9 +744,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Evaluation & Rigor",
     icon: FlaskConical,
     skills: [
+      "Pre-registered Studies",
+      "Causal Inference (CATE)",
       "Behavioral User Simulation",
       "LLM-as-a-Judge & Human Audit",
       "Wilcoxon / t-test",
+      "Holm Correction",
       "Multi-seed Ablations",
     ],
   },
@@ -671,6 +758,9 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: "Systems & GPU",
     icon: Cpu,
     skills: [
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
       "Next.js 15",
       "RAPIDS cuDF",
       "CuPy",
@@ -793,7 +883,7 @@ export const REPOS: Repo[] = [
   {
     name: "memory-lab",
     description:
-      "Long-term memory consolidation & evaluation harness for LLM assistants (NetworkX entity-graph + BM25/BGE RRF + Next.js 15 live inspector) — 92.5% accuracy under a 4k token budget.",
+      "Four memory systems for LLM assistants compared on the same probes and a 4k token budget. Entity-graph memory 92.5%, hybrid RAG 77.5%, two simulated users.",
     language: "Python",
     languageColor: "#3572A5",
     stars: 0,
@@ -804,7 +894,7 @@ export const REPOS: Repo[] = [
   {
     name: "multilingual-entity-resolution-h100",
     description:
-      "Amazon ML Challenge 2026 — GPU business entity resolution across 1.73M records (US, India, France): n-gram bi-encoders, multilingual-e5 cross-encoders, stacked XGBoost (LB 0.988295).",
+      "Amazon ML Challenge 2026 — GPU business entity resolution across 1.73M records (US, India, France): n-gram bi-encoders, multilingual-e5 cross-encoders, stacked XGBoost (team ensemble LB 0.988295).",
     language: "Python",
     languageColor: "#3572A5",
     stars: 0,
@@ -835,15 +925,15 @@ export const REPOS: Repo[] = [
     topics: ["ai-alignment", "llm-evaluation", "safety"],
   },
   {
-    name: "Agentic-Commerce-Control-Plane",
+    name: "machine-monitor",
     description:
-      "AgentGuard — a deterministic runtime control plane for agentic payments. The LLM proposes; a policy engine authorizes, enforcing bounded delegated authority before any money moves.",
+      "Failure detection on a metro train's air compressor. A one-line rule and a multivariate model caught the same four failures; the rule raised fewer false alarms, so it shipped.",
     language: "Python",
     languageColor: "#3572A5",
     stars: 0,
     forks: 0,
-    url: "https://github.com/Sriyansh-28/Agentic-Commerce-Control-Plane",
-    topics: ["agentic-ai", "safety", "guardrails"],
+    url: "https://github.com/Sriyansh-28/machine-monitor",
+    topics: ["anomaly-detection", "time-series", "fastapi"],
   },
   {
     name: "causal-representation-learning",
@@ -859,8 +949,8 @@ export const REPOS: Repo[] = [
 ];
 
 export const GITHUB_STATS = [
-  { label: "Public Repositories", value: "23" },
+  { label: "Public Repositories", value: String(COMMIT_ACTIVITY.repos) },
+  { label: "Commits, Last 12 Months", value: String(COMMIT_ACTIVITY.total) },
   { label: "Primary Language", value: "Python" },
-  { label: "Focus", value: "AI / LLMs" },
-  { label: "Contributions", value: "Active" },
+  { label: "Focus", value: "ML & Evals" },
 ];

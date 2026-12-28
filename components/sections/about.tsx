@@ -1,34 +1,34 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Boxes, GitBranch, Rocket, Sparkles } from "lucide-react";
+import { Boxes, FlaskConical, GitBranch, Scale } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 
 const pillars = [
   {
-    icon: Sparkles,
-    title: "AI Engineering",
+    icon: FlaskConical,
+    title: "Experimental design",
     description:
-      "Turning LLM research into robust, tested, production systems — not demos that break on the second prompt.",
+      "Hypotheses written down first, proper controls, several seeds, corrected p-values. Null results get written up as null results.",
   },
   {
-    icon: Rocket,
-    title: "Practical Products",
+    icon: Scale,
+    title: "LLM evaluation",
     description:
-      "I care about what ships: latency, evaluation, cost and reliability, measured with real metrics.",
+      "Self-correction under pressure, memory across 30 sessions, and a release gate for LLM routing changes.",
   },
   {
     icon: Boxes,
-    title: "LLMs & RAG",
+    title: "Applied ML",
     description:
-      "Post-training (LoRA, QLoRA, SFT, DPO) and retrieval systems that ground models in real knowledge.",
+      "Matching 1.73M business records on H100s, catching air leaks on a metro train, modelling light-based hospital networks.",
   },
   {
     icon: GitBranch,
-    title: "Open Source",
+    title: "Open work",
     description:
-      "Building in the open, sharing pipelines and tooling, and learning relentlessly from the community.",
+      "Code and configs are on GitHub, most of them with the results committed next to them.",
   },
 ];
 
@@ -38,33 +38,30 @@ export function About() {
       <div className="container">
         <SectionHeading
           eyebrow="About Me"
-          title="Engineering intelligence into products"
-          description="From foundations in computer science to the frontier of generative AI."
+          title="I like finding out whether it actually works"
+          description="Research habits, engineering output."
         />
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal direction="right" className="space-y-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             <p>
-              I&apos;m <span className="font-medium text-foreground">Sriyansh</span> — an M.Tech AI student who
-              likes the messy middle between a research paper and a product that people actually use. My
-              path started with a B.Tech in Computer Science, where I fell for the elegance of algorithms,
-              and it&apos;s now pointed squarely at large language models through an{" "}
-              <span className="font-medium text-foreground">M.Tech in Artificial Intelligence at NIT Jalandhar</span>.
+              I&apos;m <span className="font-medium text-foreground">Sriyansh</span>, an{" "}
+              <span className="font-medium text-foreground">M.Tech AI student at NIT Jalandhar</span> with a
+              B.Tech in Computer Science. Most of my projects start as a question: does the new method
+              still win once the comparison is fair?
             </p>
             <p>
-              Along the way I&apos;ve built the things I wanted to understand: a{" "}
-              <span className="font-medium text-primary">config-driven post-training pipeline</span> that
-              fine-tunes 7B models with LoRA and QLoRA, and a{" "}
-              <span className="font-medium text-accent">hybrid retrieval QA engine</span> that fuses dense and
-              sparse search to answer questions from documents. I&apos;m happiest when an idea has a
-              Dockerfile, an evaluation harness, and a green CI badge next to it.
+              Often it doesn&apos;t. On a metro train&apos;s air compressor, a{" "}
+              <span className="font-medium text-primary">one-line rule</span> caught the same four failures
+              as my multivariate model and raised fewer false alarms, so the rule is what I deployed. In my
+              causal inference benchmark, a <span className="font-medium text-accent">tuned X-learner</span>{" "}
+              matched or beat the neural model on synthetic data once both got the same tuning budget. The neural
+              model won on IHDP. Both results are in the repo.
             </p>
             <p>
-              I believe the best builders in this field are relentless learners and generous with what they
-              ship. I work in the
-              open, obsess over evaluation, and treat every project as a chance to get sharper — whether
-              that&apos;s squeezing accuracy out of a fine-tune or shipping an in-browser demo that runs on
-              WebGPU.
+              My first-author paper on explainable deep learning for hospital body-sensor networks was
+              accepted in December 2026. I&apos;m looking for research engineer and applied scientist roles
+              where the experiment and the system that comes out of it are the same person&apos;s job.
             </p>
           </Reveal>
 
