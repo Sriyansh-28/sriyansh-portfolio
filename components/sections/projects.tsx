@@ -183,7 +183,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.liveUrl && (
               <Button size="sm" variant="gradient" asChild>
                 <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live Demo
+                  {project.liveLabel ?? "Live Demo"}
                   <ArrowUpRight />
                 </a>
               </Button>

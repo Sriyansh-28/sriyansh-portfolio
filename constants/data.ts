@@ -220,6 +220,34 @@ export const PROJECTS: Project[] = [
     accent: "primary",
   },
   {
+    id: "agent-crash-lab",
+    title: "Agent Crash Lab — What Happens When an AI Agent Dies Mid-Task",
+    category: "LLM Ops",
+    tagline: "Kill an agent right after it acts, resume it, and it acts again: 51 of 51 cases.",
+    description:
+      "A test bench that kills CrewAI and Strands agents partway through a task, restarts them with the framework's own resume feature, and counts repeated and lost actions from a ledger the framework never touches. When the process was killed right after an action, the resumed run did it again in all 51 cases, not counting repeats the docs already describe. I also tested whether a clearer crash message stops a model from refunding twice. With a check tool available, the new message cut repeat refunds from 27 to 0 of 30 on a small Qwen model, but only from 30 to 23 of 30 on a small Llama model. The crash runs use a scripted model, and the message test covers one kind of task.",
+    field: "Agent Reliability · Fault Injection · LLM Behavioral Evaluation",
+    application:
+      "Agents that issue refunds, send messages or place orders, where a crash and restart must not do the same thing twice.",
+    stack: ["Python", "CrewAI", "Strands Agents", "SQLite", "Docker", "Ollama", "pytest"],
+    highlights: [
+      "Kills the process at every step, before the action, after it and after the save, and again during the resume",
+      "A stable-key helper removed repeats at those three points, but not when the crash lands before the key is saved (89 of 118 repeated)",
+      "Measured a CrewAI SIGTERM deadlock: stuck in 5 of 20 runs when the signal was timed for the worst moment",
+      "Builds on earlier crash tests and bug reports by others, which the README credits",
+    ],
+    metrics: [
+      { label: "Repeated After Crash", value: "51 / 51" },
+      { label: "Qwen Repeat Refunds", value: "27 → 0" },
+      { label: "Llama Repeat Refunds", value: "30 → 23" },
+    ],
+    githubUrl: "https://github.com/Sriyansh-28/agent-crash-lab",
+    liveUrl: "https://sriyansh-28.github.io/agent-crash-lab/",
+    liveLabel: "Results",
+    featured: true,
+    accent: "accent",
+  },
+  {
     id: "causal-representation-learning",
     title: "Causal Representation Learning for Treatment Effects",
     category: "Research",

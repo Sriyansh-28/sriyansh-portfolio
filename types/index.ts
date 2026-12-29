@@ -53,6 +53,8 @@ export interface Project {
   certificates?: Certificate[];
   githubUrl?: string;
   liveUrl?: string;
+  /** Button text for liveUrl. Defaults to "Live Demo". */
+  liveLabel?: string;
   featured?: boolean;
   accent: "primary" | "accent";
 }
