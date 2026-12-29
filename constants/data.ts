@@ -959,6 +959,17 @@ export const REPOS: Repo[] = [
     topics: ["ai-alignment", "llm-evaluation", "safety"],
   },
   {
+    name: "agent-crash-lab",
+    description:
+      "Kills CrewAI and Strands agents mid-task, resumes them and counts repeated actions. Killed right after an action, the resumed run repeated it in 51 of 51 cases (scripted model).",
+    language: "Python",
+    languageColor: "#3572A5",
+    stars: 0,
+    forks: 0,
+    url: "https://github.com/Sriyansh-28/agent-crash-lab",
+    topics: ["ai-agents", "fault-injection", "reliability"],
+  },
+  {
     name: "machine-monitor",
     description:
       "Failure detection on a metro train's air compressor. A one-line rule and a multivariate model caught the same four failures; the rule raised fewer false alarms, so it shipped.",
@@ -968,17 +979,6 @@ export const REPOS: Repo[] = [
     forks: 0,
     url: "https://github.com/Sriyansh-28/machine-monitor",
     topics: ["anomaly-detection", "time-series", "fastapi"],
-  },
-  {
-    name: "causal-representation-learning",
-    description:
-      "Reproducible CATE benchmark — S/T/X-learners vs. a TARNet-style neural model on IHDP and a controlled synthetic DGP, with a 30-seed statistical protocol.",
-    language: "Python",
-    languageColor: "#3572A5",
-    stars: 0,
-    forks: 0,
-    url: "https://github.com/Sriyansh-28/causal-representation-learning",
-    topics: ["causal-inference", "representation-learning", "research"],
   },
 ];
 
